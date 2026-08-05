@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>리워드 관리</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      color: #222;
+    }
+
+    .container {
+      width: min(900px, 100%);
+      margin: auto;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-bottom: 25px;
+      color: #555;
+      text-decoration: none;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+    }
+
+    .summary {
+      margin: 25px 0;
+      padding: 24px;
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .reward-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .reward-card {
+      padding: 20px;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+    }
+
+    .reward-card h2 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+
+    .points {
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <main class="container">
+    <a class="back-button" href="index.html">← 허브로 돌아가기</a>
+
+    <h1>💰 리워드 관리</h1>
+    <p>앱별 포인트와 월간 적립 현황</p>
+
+    <section class="summary">
+      <h2>이번 달 총 적립</h2>
+      <h1 id="total">0원</h1>
+    </section>
+
+    <section class="reward-grid">
+      <div class="reward-card">
+        <h2>모니모</h2>
+
+        <input type="number" id="monimo" placeholder="금액 입력">
+
+        <p id="monimo-view">0원</p>
+      </div>
+
+      <div class="reward-card">
+        <h2>영끌</h2>
+
+        <input type="number" id="youngkkeul" placeholder="금액 입력">
+
+        <p id="youngkkeul-view">0원</p>
+      </div>
+
+      <div class="reward-card">
+        <h2>캐시모어</h2>
+
+        <input type="number" id="cashmore" placeholder="금액 입력">
+
+        <p id="cashmore-view">0원</p>
+      </div>
+
+      <div class="reward-card">
+        <h2>동백전</h2>
+
+        <input type="number" id="dongbaek" placeholder="금액 입력">
+
+        <p id="dongbaek-view">0원</p>
+      </div>
+
+    </section>
+    <button id="reset-btn">🗑 이번 달 초기화</button>
+  </main>
+  <script src="js/reward.js"></script>
+</body>
+
+</html>

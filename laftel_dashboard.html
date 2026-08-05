@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>라프텔 요일별 대시보드</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #ff6b81;
+            margin-bottom: 20px;
+        }
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .search-box {
+            width: 300px;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: 2px solid #ff6b81;
+            background-color: #1e1e1e;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+        }
+        .menu {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .menu button {
+            background-color: #1e1e1e;
+            color: #ffffff;
+            border: 2px solid #ff6b81;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .menu button:hover, .menu button.active {
+            background-color: #ff6b81;
+            color: #ffffff;
+        }
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .card {
+            background: #1e1e1e;
+            border-radius: 10px;
+            width: 180px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .card-body {
+            padding: 10px;
+            text-align: center;
+        }
+        .title {
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 5px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #ff6b81;
+            margin-top: 4px;
+        }
+        .genre {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 110px;
+        }
+        .rating {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎬 라프텔 요일별 신작 대시보드</h1>
+    
+    <div class="search-container">
+        <input type="text" id="searchBox" class="search-box" placeholder="🔍 애니메이션 제목 검색..." onkeyup="filterCards()">
+    </div>
+
+    <div class="menu">
+        <button class="active" onclick="filterDay('all', this)">전체</button>
+        <button onclick="filterDay('MON', this)">월</button>
+        <button onclick="filterDay('TUE', this)">화</button>
+        <button onclick="filterDay('WED', this)">수</button>
+        <button onclick="filterDay('THU', this)">목</button>
+        <button onclick="filterDay('FRI', this)">금</button>
+        <button onclick="filterDay('SAT', this)">토</button>
+        <button onclick="filterDay('SUN', this)">일</button>
+    </div>
+
+    <div class="grid" id="anime-grid">
+
+        <a href="https://laftel.net/item/46197" target="_blank" class="card" data-days="" data-title="최강 찌꺼기 황자의 암약 제위 쟁탈전">
+            <img src="https://thumbnail.laftel.net/items/full/6c0aa420-8feb-43e6-af54-ccf478cfbdb2.jpg" alt="최강 찌꺼기 황자의 암약 제위 쟁탈전">
+            <div class="card-body">
+                <div class="title">최강 찌꺼기 황자의 암약 제위 쟁탈전</div>
+                <div class="info-row">
+                    <span class="genre">액션, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46226" target="_blank" class="card" data-days="" data-title="bang dream! yume∞mita">
+            <img src="https://thumbnail.laftel.net/items/full/8ae82163-b29b-4966-a205-0be5c73ee9ee.jpg" alt="BanG Dream! YUME∞MITA">
+            <div class="card-body">
+                <div class="title">BanG Dream! YUME∞MITA</div>
+                <div class="info-row">
+                    <span class="genre">아이돌, GL 백합, 음악</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/45421" target="_blank" class="card" data-days="" data-title="비실비실 선생님">
+            <img src="https://thumbnail.laftel.net/items/full/d5005a61-be3d-4ba4-8691-d594226447e6.jpg" alt="비실비실 선생님">
+            <div class="card-body">
+                <div class="title">비실비실 선생님</div>
+                <div class="info-row">
+                    <span class="genre">성인, 코미디</span>
+                    <span class="rating">⭐ 19</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46196" target="_blank" class="card" data-days="" data-title="세계 최강의 후위 ~미궁국의 신인 탐색자~">
+            <img src="https://thumbnail.laftel.net/items/full/2bee403c-2c0b-47d9-a6b3-ec205b6a121c.jpg" alt="세계 최강의 후위 ~미궁국의 신인 탐색자~">
+            <div class="card-body">
+                <div class="title">세계 최강의 후위 ~미궁국의 신인 탐색자~</div>
+                <div class="info-row">
+                    <span class="genre">이세계, 액션, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46207" target="_blank" class="card" data-days="" data-title="(자막) 도굴왕">
+            <img src="https://thumbnail.laftel.net/items/full/467f4f35-2a35-4135-83f8-a629b725a021.jpg" alt="(자막) 도굴왕">
+            <div class="card-body">
+                <div class="title">(자막) 도굴왕</div>
+                <div class="info-row">
+                    <span class="genre">액션, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46215" target="_blank" class="card" data-days="" data-title="해골기사님은 지금 이세계 모험 중 ⅱ">
+            <img src="https://thumbnail.laftel.net/items/full/6071183d-7362-4fd7-b0a4-dcab50c4d1c9.jpg" alt="해골기사님은 지금 이세계 모험 중 Ⅱ">
+            <div class="card-body">
+                <div class="title">해골기사님은 지금 이세계 모험 중 Ⅱ</div>
+                <div class="info-row">
+                    <span class="genre">이세계, 액션, 판타지</span>
+                    <span class="rating">⭐ 19</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46165" target="_blank" class="card" data-days="" data-title="(자막) 블리치-천년혈전 편 : 화진담">
+            <img src="https://thumbnail.laftel.net/items/full/fb686690-23fb-44f7-9567-4ec740cec5ef.jpg" alt="(자막) 블리치-천년혈전 편 : 화진담">
+            <div class="card-body">
+                <div class="title">(자막) 블리치-천년혈전 편 : 화진담</div>
+                <div class="info-row">
+                    <span class="genre">액션, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46220" target="_blank" class="card" data-days="" data-title="천막의 자두가르">
+            <img src="https://thumbnail.laftel.net/items/full/670857ba-6ce7-4336-8ac6-758aa2330dab.jpg" alt="천막의 자두가르">
+            <div class="card-body">
+                <div class="title">천막의 자두가르</div>
+                <div class="info-row">
+                    <span class="genre">시대물, 드라마</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46432" target="_blank" class="card" data-days="" data-title="아가씨 돌보기 ~영애들이 다니는 명문 학교에서 제일가는 아가씨(생활력 없음)를 남몰래 돕는 시중 담당이 되었습니다~">
+            <img src="https://thumbnail.laftel.net/items/full/adcc5440-d06f-4e1a-a175-c624ba567fba.jpg" alt="아가씨 돌보기 ~영애들이 다니는 명문 학교에서 제일가는 아가씨(생활력 없음)를 남몰래 돕는 시중 담당이 되었습니다~">
+            <div class="card-body">
+                <div class="title">아가씨 돌보기 ~영애들이 다니는 명문 학교에서 제일가는 아가씨(생활력 없음)를 남몰래 돕는 시중 담당이 되었습니다~</div>
+                <div class="info-row">
+                    <span class="genre">치유, 순정, 드라마, 로맨스</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46208" target="_blank" class="card" data-days="" data-title="(자막) 극장판 귀멸의 칼날: 무한성편 제1장">
+            <img src="https://thumbnail.laftel.net/items/full/75d23e76-4e5a-4176-b9ee-746c1f95b84b.jpg" alt="(자막) 극장판 귀멸의 칼날: 무한성편 제1장">
+            <div class="card-body">
+                <div class="title">(자막) 극장판 귀멸의 칼날: 무한성편 제1장</div>
+                <div class="info-row">
+                    <span class="genre">시대물, 액션, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46427" target="_blank" class="card" data-days="" data-title="(더빙) 도굴왕">
+            <img src="https://thumbnail.laftel.net/items/full/33de6f9f-7337-487f-9371-12bbfc809c57.jpg" alt="(더빙) 도굴왕">
+            <div class="card-body">
+                <div class="title">(더빙) 도굴왕</div>
+                <div class="info-row">
+                    <span class="genre">액션, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46428" target="_blank" class="card" data-days="" data-title="히로인? 성녀? 아니요, 올 워크스 메이드입니다(자랑)!">
+            <img src="https://thumbnail.laftel.net/items/full/a82c23bb-86b1-4436-aefc-d2347f0a564b.jpg" alt="히로인? 성녀? 아니요, 올 워크스 메이드입니다(자랑)!">
+            <div class="card-body">
+                <div class="title">히로인? 성녀? 아니요, 올 워크스 메이드입니다(자랑)!</div>
+                <div class="info-row">
+                    <span class="genre">이세계, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46241" target="_blank" class="card" data-days="" data-title="월드 이즈 댄싱">
+            <img src="https://thumbnail.laftel.net/items/full/df14a164-902f-4d77-bd2c-a7d82decff73.jpg" alt="월드 이즈 댄싱">
+            <div class="card-body">
+                <div class="title">월드 이즈 댄싱</div>
+                <div class="info-row">
+                    <span class="genre">시대물, 청춘</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46219" target="_blank" class="card" data-days="" data-title="클레바테스 ⅱ -마수왕과 가짜 용사 전승-">
+            <img src="https://thumbnail.laftel.net/items/full/31f892e8-593d-490c-9b18-ed11bf95d8ed.jpg" alt="클레바테스 Ⅱ -마수왕과 가짜 용사 전승-">
+            <div class="card-body">
+                <div class="title">클레바테스 Ⅱ -마수왕과 가짜 용사 전승-</div>
+                <div class="info-row">
+                    <span class="genre">액션, 판타지</span>
+                    <span class="rating">⭐ 19</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46229" target="_blank" class="card" data-days="" data-title="하나오리 양은 전생해서도 싸움이 하고 싶어">
+            <img src="https://thumbnail.laftel.net/items/full/37386e8e-eb11-4ad2-a4cf-56e59adaa184.jpg" alt="하나오리 양은 전생해서도 싸움이 하고 싶어">
+            <div class="card-body">
+                <div class="title">하나오리 양은 전생해서도 싸움이 하고 싶어</div>
+                <div class="info-row">
+                    <span class="genre">러브코미디</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46626" target="_blank" class="card" data-days="" data-title="(더빙) 극장판 귀멸의 칼날: 무한성편 제1장">
+            <img src="https://thumbnail.laftel.net/items/full/75d23e76-4e5a-4176-b9ee-746c1f95b84b.jpg" alt="(더빙) 극장판 귀멸의 칼날: 무한성편 제1장">
+            <div class="card-body">
+                <div class="title">(더빙) 극장판 귀멸의 칼날: 무한성편 제1장</div>
+                <div class="info-row">
+                    <span class="genre">시대물, 액션, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/45430" target="_blank" class="card" data-days="" data-title="황천의 츠가이">
+            <img src="https://thumbnail.laftel.net/items/full/59be6f44-277f-40dd-a891-9448576a838f.jpg" alt="황천의 츠가이">
+            <div class="card-body">
+                <div class="title">황천의 츠가이</div>
+                <div class="info-row">
+                    <span class="genre">액션, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46218" target="_blank" class="card" data-days="" data-title="여기는 내게 맡기고 먼저 가라고 말한 지 10년이 지났더니 전설이 되어 있었다.">
+            <img src="https://thumbnail.laftel.net/items/full/85e2961d-5f99-48ab-aa09-cccf192b5593.jpg" alt="여기는 내게 맡기고 먼저 가라고 말한 지 10년이 지났더니 전설이 되어 있었다.">
+            <div class="card-body">
+                <div class="title">여기는 내게 맡기고 먼저 가라고 말한 지 10년이 지났더니 전설이 되어 있었다.</div>
+                <div class="info-row">
+                    <span class="genre">액션, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46222" target="_blank" class="card" data-days="" data-title="lv999의 마을사람">
+            <img src="https://thumbnail.laftel.net/items/full/82332909-d655-4c4c-820f-65baf8b663d2.jpg" alt="LV999의 마을사람">
+            <div class="card-body">
+                <div class="title">LV999의 마을사람</div>
+                <div class="info-row">
+                    <span class="genre">액션, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46221" target="_blank" class="card" data-days="" data-title="유녀전기 2">
+            <img src="https://thumbnail.laftel.net/items/full/8c14a9c8-0bf7-4050-8ff5-d5b3b2f4036e.jpg" alt="유녀전기 2">
+            <div class="card-body">
+                <div class="title">유녀전기 2</div>
+                <div class="info-row">
+                    <span class="genre">전쟁, 액션, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46212" target="_blank" class="card" data-days="" data-title="못 미더운 악녀입니다만">
+            <img src="https://thumbnail.laftel.net/items/full/14ee6629-59e3-4d7e-acfd-fb82ae529383.jpg" alt="못 미더운 악녀입니다만">
+            <div class="card-body">
+                <div class="title">못 미더운 악녀입니다만</div>
+                <div class="info-row">
+                    <span class="genre">시대물, 악역영애, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46234" target="_blank" class="card" data-days="" data-title="오니의 신부">
+            <img src="https://thumbnail.laftel.net/items/full/83545215-900b-4097-862e-733ecc8569fe.jpg" alt="오니의 신부">
+            <div class="card-body">
+                <div class="title">오니의 신부</div>
+                <div class="info-row">
+                    <span class="genre">로맨스, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/45416" target="_blank" class="card" data-days="" data-title="여신 「이세계 전생하면 뭐가 되고 싶습니까」 나「용사의 갈비뼈로」">
+            <img src="https://thumbnail.laftel.net/items/full/8385fbb5-2e38-4cf0-aef5-0c5fd38f842d.jpg" alt="여신 「이세계 전생하면 뭐가 되고 싶습니까」 나「용사의 갈비뼈로」">
+            <div class="card-body">
+                <div class="title">여신 「이세계 전생하면 뭐가 되고 싶습니까」 나「용사의 갈비뼈로」</div>
+                <div class="info-row">
+                    <span class="genre">장르 없음</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46223" target="_blank" class="card" data-days="" data-title="영민 0명 스타트 변경 영주님">
+            <img src="https://thumbnail.laftel.net/items/full/d28e8537-270f-4872-9d30-875b3a55fb9a.jpg" alt="영민 0명 스타트 변경 영주님">
+            <div class="card-body">
+                <div class="title">영민 0명 스타트 변경 영주님</div>
+                <div class="info-row">
+                    <span class="genre">일상, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46224" target="_blank" class="card" data-days="" data-title="구박하지 않는 계모와 언니들">
+            <img src="https://thumbnail.laftel.net/items/full/a36b3872-86aa-406a-aa59-55fa770fc9fd.jpg" alt="구박하지 않는 계모와 언니들">
+            <div class="card-body">
+                <div class="title">구박하지 않는 계모와 언니들</div>
+                <div class="info-row">
+                    <span class="genre">코미디, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46199" target="_blank" class="card" data-days="" data-title="네가 죽을 때까지 사랑하고 싶어">
+            <img src="https://thumbnail.laftel.net/items/full/cf464d99-672b-4862-adca-1bd8c1c84737.jpg" alt="네가 죽을 때까지 사랑하고 싶어">
+            <div class="card-body">
+                <div class="title">네가 죽을 때까지 사랑하고 싶어</div>
+                <div class="info-row">
+                    <span class="genre">전쟁, GL 백합, 판타지</span>
+                    <span class="rating">⭐ 19</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46210" target="_blank" class="card" data-days="" data-title="무직전생 ⅲ ~이세계에 갔으면 최선을 다한다~">
+            <img src="https://thumbnail.laftel.net/items/full/fa695fe8-60c0-4b2a-807c-e9aad7038954.jpg" alt="무직전생 Ⅲ ~이세계에 갔으면 최선을 다한다~">
+            <div class="card-body">
+                <div class="title">무직전생 Ⅲ ~이세계에 갔으면 최선을 다한다~</div>
+                <div class="info-row">
+                    <span class="genre">이세계, 액션, 판타지</span>
+                    <span class="rating">⭐ 19</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46164" target="_blank" class="card" data-days="" data-title="추방 당한 전생 중기사는 게임 지식으로 무쌍한다">
+            <img src="https://thumbnail.laftel.net/items/full/79a6028a-48b4-4a90-9aa4-fcc9e68f5bad.jpg" alt="추방 당한 전생 중기사는 게임 지식으로 무쌍한다">
+            <div class="card-body">
+                <div class="title">추방 당한 전생 중기사는 게임 지식으로 무쌍한다</div>
+                <div class="info-row">
+                    <span class="genre">이세계, 추방물, 액션, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46227" target="_blank" class="card" data-days="" data-title="고양이와 용">
+            <img src="https://thumbnail.laftel.net/items/full/da4295bc-8859-4dae-b6d2-40dfc7dda79f.jpg" alt="고양이와 용">
+            <div class="card-body">
+                <div class="title">고양이와 용</div>
+                <div class="info-row">
+                    <span class="genre">판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46434" target="_blank" class="card" data-days="" data-title="히든 카드가 많은 빅토리아">
+            <img src="https://thumbnail.laftel.net/items/full/ba892feb-54d0-4919-90c3-34c3381ee9e3.jpg" alt="히든 카드가 많은 빅토리아">
+            <div class="card-body">
+                <div class="title">히든 카드가 많은 빅토리아</div>
+                <div class="info-row">
+                    <span class="genre">액션, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46237" target="_blank" class="card" data-days="" data-title="레이와의 다라 씨">
+            <img src="https://thumbnail.laftel.net/items/full/53a98d28-ff6d-4f18-a97d-cb668c6e6385.jpg" alt="레이와의 다라 씨">
+            <div class="card-body">
+                <div class="title">레이와의 다라 씨</div>
+                <div class="info-row">
+                    <span class="genre">오컬트, 판타지</span>
+                    <span class="rating">⭐ 19</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46211" target="_blank" class="card" data-days="" data-title="도망을 잘 치는 도련님 2기">
+            <img src="https://thumbnail.laftel.net/items/full/19c9f2ad-b396-4090-a13f-df0865a07557.jpg" alt="도망을 잘 치는 도련님 2기">
+            <div class="card-body">
+                <div class="title">도망을 잘 치는 도련님 2기</div>
+                <div class="info-row">
+                    <span class="genre">시대물, 무협, 전쟁, 액션</span>
+                    <span class="rating">⭐ 19</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46430" target="_blank" class="card" data-days="" data-title="문호 스트레이독스 멍! 2">
+            <img src="https://thumbnail.laftel.net/items/full/7682fae0-8f97-4e27-a4ce-67ae11d7cd07.jpg" alt="문호 스트레이독스 멍! 2">
+            <div class="card-body">
+                <div class="title">문호 스트레이독스 멍! 2</div>
+                <div class="info-row">
+                    <span class="genre">일상, 코미디</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46228" target="_blank" class="card" data-days="" data-title="대전 감사합니다 ~숙녀는 격투 게임을 안 해요~">
+            <img src="https://thumbnail.laftel.net/items/full/f5c146cb-2c4f-48a4-b1a2-b7577cb6534a.jpg" alt="대전 감사합니다 ~숙녀는 격투 게임을 안 해요~">
+            <div class="card-body">
+                <div class="title">대전 감사합니다 ~숙녀는 격투 게임을 안 해요~</div>
+                <div class="info-row">
+                    <span class="genre">GL 백합, 스포츠, 코미디</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46236" target="_blank" class="card" data-days="" data-title="안녕, 라라">
+            <img src="https://thumbnail.laftel.net/items/full/d0d82417-4b7c-4325-96c9-9e08f81b741d.jpg" alt="안녕, 라라">
+            <div class="card-body">
+                <div class="title">안녕, 라라</div>
+                <div class="info-row">
+                    <span class="genre">순정, 드라마, 로맨스, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/45429" target="_blank" class="card" data-days="" data-title="전생했더니 슬라임이었던 건에 대하여 4기">
+            <img src="https://thumbnail.laftel.net/items/full/de24a77e-1882-45ed-94ee-695ba34ad76c.jpg" alt="전생했더니 슬라임이었던 건에 대하여 4기">
+            <div class="card-body">
+                <div class="title">전생했더니 슬라임이었던 건에 대하여 4기</div>
+                <div class="info-row">
+                    <span class="genre">이세계, 전쟁, 모험, 액션, 코미디, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46429" target="_blank" class="card" data-days="" data-title="'널 사랑할 생각은 없어'라던 차기 공작님이 어째선지 제게 푹 빠졌어요">
+            <img src="https://thumbnail.laftel.net/items/full/d6ecf589-f0ef-42a0-868a-3154a63fb830.jpg" alt="'널 사랑할 생각은 없어'라던 차기 공작님이 어째선지 제게 푹 빠졌어요">
+            <div class="card-body">
+                <div class="title">'널 사랑할 생각은 없어'라던 차기 공작님이 어째선지 제게 푹 빠졌어요</div>
+                <div class="info-row">
+                    <span class="genre">악역영애, 러브코미디, 순정, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46213" target="_blank" class="card" data-days="" data-title="헬 모드 ~파고들기 좋아하는 게이머는 폐급 설정 이세계에서 무쌍한다~ 2기">
+            <img src="https://thumbnail.laftel.net/items/full/909f6558-c794-444a-8d2e-c5807d8b7458.jpg" alt="헬 모드 ~파고들기 좋아하는 게이머는 폐급 설정 이세계에서 무쌍한다~ 2기">
+            <div class="card-body">
+                <div class="title">헬 모드 ~파고들기 좋아하는 게이머는 폐급 설정 이세계에서 무쌍한다~ 2기</div>
+                <div class="info-row">
+                    <span class="genre">이세계, 모험, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46195" target="_blank" class="card" data-days="" data-title="(자막) 강철의 연금술사 brotherhood">
+            <img src="https://thumbnail.laftel.net/items/full/d3e70f22-291e-497f-bf4d-fb22f4792451.jpg" alt="(자막) 강철의 연금술사 BROTHERHOOD">
+            <div class="card-body">
+                <div class="title">(자막) 강철의 연금술사 BROTHERHOOD</div>
+                <div class="info-row">
+                    <span class="genre">모험, 액션, 판타지</span>
+                    <span class="rating">⭐ 19</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46214" target="_blank" class="card" data-days="" data-title="정반대의 너와 나 2기">
+            <img src="https://thumbnail.laftel.net/items/full/ec2244e1-d4a5-476f-abcd-a7a589a1fd82.jpg" alt="정반대의 너와 나 2기">
+            <div class="card-body">
+                <div class="title">정반대의 너와 나 2기</div>
+                <div class="info-row">
+                    <span class="genre">청춘, 로맨스</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46492" target="_blank" class="card" data-days="" data-title="우리 남동생들이 죄송합니다">
+            <img src="https://thumbnail.laftel.net/items/full/81993ea6-f8b5-4d94-8bee-771e300b6d26.jpg" alt="우리 남동생들이 죄송합니다">
+            <div class="card-body">
+                <div class="title">우리 남동생들이 죄송합니다</div>
+                <div class="info-row">
+                    <span class="genre">러브코미디, 드라마, 로맨스</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46231" target="_blank" class="card" data-days="" data-title="그로우 업 쇼 ~해바라기 서커스단~">
+            <img src="https://thumbnail.laftel.net/items/full/ee663de9-07cf-4899-a262-cf6503d8b35b.jpg" alt="그로우 업 쇼 ~해바라기 서커스단~">
+            <div class="card-body">
+                <div class="title">그로우 업 쇼 ~해바라기 서커스단~</div>
+                <div class="info-row">
+                    <span class="genre">시대물, 청춘, 드라마</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46245" target="_blank" class="card" data-days="" data-title="이거 그리고 죽어">
+            <img src="https://thumbnail.laftel.net/items/full/7dd7ee5a-935b-4c9f-9f2b-e29f3abd5e8f.jpg" alt="이거 그리고 죽어">
+            <div class="card-body">
+                <div class="title">이거 그리고 죽어</div>
+                <div class="info-row">
+                    <span class="genre">청춘, 드라마, 일상</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46459" target="_blank" class="card" data-days="" data-title="(자막) 원피스 스페셜-one piece heroines">
+            <img src="https://thumbnail.laftel.net/items/full/3e512320-7b66-4b99-bda0-ee322daf7e62.jpg" alt="(자막) 원피스 스페셜-ONE PIECE HEROINES">
+            <div class="card-body">
+                <div class="title">(자막) 원피스 스페셜-ONE PIECE HEROINES</div>
+                <div class="info-row">
+                    <span class="genre">모험, 액션, 코미디, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46426" target="_blank" class="card" data-days="" data-title="(자막) 원피스 original 12기 - 샤본디제도 편">
+            <img src="https://thumbnail.laftel.net/items/full/f010a115-0323-497b-b1b3-87998f207b76.jpg" alt="(자막) 원피스 Original 12기 - 샤본디제도 편">
+            <div class="card-body">
+                <div class="title">(자막) 원피스 Original 12기 - 샤본디제도 편</div>
+                <div class="info-row">
+                    <span class="genre">모험, 액션, 코미디, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46726" target="_blank" class="card" data-days="" data-title="(더빙) 원피스 스페셜-one piece heroines">
+            <img src="https://thumbnail.laftel.net/items/full/3e512320-7b66-4b99-bda0-ee322daf7e62.jpg" alt="(더빙) 원피스 스페셜-ONE PIECE HEROINES">
+            <div class="card-body">
+                <div class="title">(더빙) 원피스 스페셜-ONE PIECE HEROINES</div>
+                <div class="info-row">
+                    <span class="genre">모험, 액션, 코미디, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46238" target="_blank" class="card" data-days="" data-title="하늘은 붉은 강가">
+            <img src="https://thumbnail.laftel.net/items/full/f8ff93bb-261b-43a0-b2f0-4d71b279b4e6.jpg" alt="하늘은 붉은 강가">
+            <div class="card-body">
+                <div class="title">하늘은 붉은 강가</div>
+                <div class="info-row">
+                    <span class="genre">시대물, 순정, 전쟁, 로맨스, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/45413" target="_blank" class="card" data-days="" data-title="검은 고양이와 마녀의 교실">
+            <img src="https://thumbnail.laftel.net/items/full/9638e42d-7b9c-486d-aadb-d005fa6381b4.jpg" alt="검은 고양이와 마녀의 교실">
+            <div class="card-body">
+                <div class="title">검은 고양이와 마녀의 교실</div>
+                <div class="info-row">
+                    <span class="genre">러브코미디, 로맨스, 코미디, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46247" target="_blank" class="card" data-days="" data-title="너를 너무너무너무너무 좋아하는 100명의 그녀 3기">
+            <img src="https://thumbnail.laftel.net/items/full/7b74fef5-1e2e-4329-94f9-52d63b4c2fe1.jpg" alt="너를 너무너무너무너무 좋아하는 100명의 그녀 3기">
+            <div class="card-body">
+                <div class="title">너를 너무너무너무너무 좋아하는 100명의 그녀 3기</div>
+                <div class="info-row">
+                    <span class="genre">하렘, 러브코미디, 로맨스, 코미디</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46202" target="_blank" class="card" data-days="" data-title="black torch (블랙 토치)">
+            <img src="https://thumbnail.laftel.net/items/full/a066cc1f-3cde-48ec-b408-875069536c50.jpg" alt="BLACK TORCH (블랙 토치)">
+            <div class="card-body">
+                <div class="title">BLACK TORCH (블랙 토치)</div>
+                <div class="info-row">
+                    <span class="genre">청춘, 액션, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46225" target="_blank" class="card" data-days="" data-title="여성향 게임 세계는 모브에게 가혹한 세계입니다 2">
+            <img src="https://thumbnail.laftel.net/items/full/9627b51b-db80-4c95-8173-36abe05b694a.jpg" alt="여성향 게임 세계는 모브에게 가혹한 세계입니다 2">
+            <div class="card-body">
+                <div class="title">여성향 게임 세계는 모브에게 가혹한 세계입니다 2</div>
+                <div class="info-row">
+                    <span class="genre">하렘, 이세계, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46525" target="_blank" class="card" data-days="" data-title="소녀 괴수 캐러멜리제">
+            <img src="https://thumbnail.laftel.net/items/full/50cab42f-ab85-4706-a521-cfb3d2109999.jpg" alt="소녀 괴수 캐러멜리제">
+            <div class="card-body">
+                <div class="title">소녀 괴수 캐러멜리제</div>
+                <div class="info-row">
+                    <span class="genre">러브코미디</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/45465" target="_blank" class="card" data-days="" data-title="책벌레의 하극상 ~사서가 되기 위해서라면 뭐든지 할 수 있어~ 영주의 양녀">
+            <img src="https://thumbnail.laftel.net/items/full/04d464ca-7f52-4a62-9933-26a79711db6b.jpg" alt="책벌레의 하극상 ~사서가 되기 위해서라면 뭐든지 할 수 있어~ 영주의 양녀">
+            <div class="card-body">
+                <div class="title">책벌레의 하극상 ~사서가 되기 위해서라면 뭐든지 할 수 있어~ 영주의 양녀</div>
+                <div class="info-row">
+                    <span class="genre">이세계, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/45447" target="_blank" class="card" data-days="" data-title="mao(마오)">
+            <img src="https://thumbnail.laftel.net/items/full/bd6d291b-8434-4d1e-b32c-0a45a52f2267.jpg" alt="MAO(마오)">
+            <div class="card-body">
+                <div class="title">MAO(마오)</div>
+                <div class="info-row">
+                    <span class="genre">시대물, 공포, 로맨스, 판타지</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46433" target="_blank" class="card" data-days="" data-title="아름다운 그대에게 2기">
+            <img src="https://thumbnail.laftel.net/items/full/56cce03e-8eaf-4e1a-a9a3-1d42f414c13b.jpg" alt="아름다운 그대에게 2기">
+            <div class="card-body">
+                <div class="title">아름다운 그대에게 2기</div>
+                <div class="info-row">
+                    <span class="genre">로맨스</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/43463" target="_blank" class="card" data-days="" data-title="(더빙) 디지몬 비트브레이크">
+            <img src="https://thumbnail.laftel.net/items/full/c19ac91e-8bbb-4f81-8a23-e783dba45e99.jpg" alt="(더빙) 디지몬 비트브레이크">
+            <div class="card-body">
+                <div class="title">(더빙) 디지몬 비트브레이크</div>
+                <div class="info-row">
+                    <span class="genre">이세계, 아동, 모험, 액션, 판타지</span>
+                    <span class="rating">⭐ 7</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/45422" target="_blank" class="card" data-days="" data-title="라이어 게임">
+            <img src="https://thumbnail.laftel.net/items/full/ef680e06-0e5b-4a8c-845a-714f0950d95a.jpg" alt="라이어 게임">
+            <div class="card-body">
+                <div class="title">라이어 게임</div>
+                <div class="info-row">
+                    <span class="genre">장르 없음</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/42093" target="_blank" class="card" data-days="" data-title="비밀의 아이프리">
+            <img src="https://thumbnail.laftel.net/items/full/b0dcaa6f-d1e8-4a17-a7df-e74a812e877a.jpg" alt="비밀의 아이프리">
+            <div class="card-body">
+                <div class="title">비밀의 아이프리</div>
+                <div class="info-row">
+                    <span class="genre">아이돌, 아동, 음악</span>
+                    <span class="rating">⭐ 0</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/44347" target="_blank" class="card" data-days="" data-title="기동전사 건담 : 철혈의 오펀스">
+            <img src="https://thumbnail.laftel.net/items/full/b8bea16b-f448-4d4e-b3c0-1c3c89fdb405.jpg" alt="기동전사 건담 : 철혈의 오펀스">
+            <div class="card-body">
+                <div class="title">기동전사 건담 : 철혈의 오펀스</div>
+                <div class="info-row">
+                    <span class="genre">액션, SF</span>
+                    <span class="rating">⭐ 15</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46097" target="_blank" class="card" data-days="" data-title="신수 유치원">
+            <img src="https://thumbnail.laftel.net/items/full/b12d24fe-5057-4c0a-9dac-7bf26af3adf2.jpg" alt="신수 유치원">
+            <div class="card-body">
+                <div class="title">신수 유치원</div>
+                <div class="info-row">
+                    <span class="genre">이세계, 액션, 판타지</span>
+                    <span class="rating">⭐ 12</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/45700" target="_blank" class="card" data-days="" data-title="성하체통 시즌 2">
+            <img src="https://thumbnail.laftel.net/items/full/4dbf122e-fb72-4b8a-bcb3-a5bb741d328a.jpg" alt="성하체통 시즌 2">
+            <div class="card-body">
+                <div class="title">성하체통 시즌 2</div>
+                <div class="info-row">
+                    <span class="genre">드라마, 로맨스, 판타지</span>
+                    <span class="rating">⭐ 19</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46559" target="_blank" class="card" data-days="" data-title="내가 만든 버그를 수정 중입니다">
+            <img src="https://thumbnail.laftel.net/items/full/5301cbc5-6edd-42d3-868b-641116e47294.jpg" alt="내가 만든 버그를 수정 중입니다">
+            <div class="card-body">
+                <div class="title">내가 만든 버그를 수정 중입니다</div>
+                <div class="info-row">
+                    <span class="genre">BL, 모험, 판타지</span>
+                    <span class="rating">⭐ 19</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46249" target="_blank" class="card" data-days="" data-title="자금어묘방 : 고양이 수사 일지">
+            <img src="https://thumbnail.laftel.net/items/full/ab151b0d-a59b-4978-a4ce-9b286bee9fb6.jpg" alt="자금어묘방 : 고양이 수사 일지">
+            <div class="card-body">
+                <div class="title">자금어묘방 : 고양이 수사 일지</div>
+                <div class="info-row">
+                    <span class="genre">일상, 판타지</span>
+                    <span class="rating">⭐ 12</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/46431" target="_blank" class="card" data-days="" data-title="울트라맨 테오">
+            <img src="https://thumbnail.laftel.net/items/full/dcc67e5c-35c5-4c6e-b862-6dea0c53eb85.jpg" alt="울트라맨 테오">
+            <div class="card-body">
+                <div class="title">울트라맨 테오</div>
+                <div class="info-row">
+                    <span class="genre">특촬, 액션, 판타지, SF</span>
+                    <span class="rating">⭐ 7</span>
+                </div>
+            </div>
+        </a>
+
+        <a href="https://laftel.net/item/17204" target="_blank" class="card" data-days="" data-title="신혼합체 고단나!!">
+            <img src="https://thumbnail.laftel.net/items/full/e8ff24cd-673c-4d2b-aadf-e48dc8ff4a14.jpg" alt="신혼합체 고단나!!">
+            <div class="card-body">
+                <div class="title">신혼합체 고단나!!</div>
+                <div class="info-row">
+                    <span class="genre">SF</span>
+                    <span class="rating">⭐ 19</span>
+                </div>
+            </div>
+        </a>
+
+    </div>
+
+    <script>
+        let currentDay = 'all';
+
+        function filterDay(day, btn) {
+            document.querySelectorAll('.menu button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentDay = day;
+            filterCards();
+        }
+
+        function filterCards() {
+            const query = document.getElementById('searchBox').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+
+            cards.forEach(card => {
+                const cardDays = card.getAttribute('data-days');
+                const cardTitle = card.getAttribute('data-title');
+                
+                const matchDay = (currentDay === 'all' || cardDays.includes(currentDay));
+                const matchSearch = cardTitle.includes(query);
+
+                if (matchDay && matchSearch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

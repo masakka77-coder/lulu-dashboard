@@ -28,8 +28,8 @@ async def auto_attendance():
         ]
         text = "굿모닝 루루! ☀️ 오늘 챙겨야 할 출석 체크 리스트야!\n" + "\n".join(app_list)
         await channel.send(text)
-@bot.command()
-async def 테스트(ctx):
+@bot.command(name="출석")
+async def 출석(ctx):
     await ctx.send("🚨 루루야! 곰사냥 알람 테스트다! 🔥🐻")
 
 # 2. WOS 곰사냥 알람 스케줄러 (시작 20분 전인 밤 10시 40분!)

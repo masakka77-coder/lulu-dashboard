@@ -144,3 +144,141 @@ footer {
   background: white;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
+.reward-card input {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    margin: 12px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+.reward-card p {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+.account-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.account-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.summary-card,
+.account-panel {
+  padding: 24px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.summary-card span {
+  display: block;
+  margin-bottom: 12px;
+  color: #666;
+}
+
+.summary-card strong {
+  font-size: 28px;
+}
+
+.transaction-form {
+  display: grid;
+  grid-template-columns: 150px 130px 1fr 180px auto;
+  gap: 12px;
+  align-items: end;
+  margin-top: 20px;
+}
+
+.transaction-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-weight: bold;
+}
+
+.transaction-form input,
+.transaction-form select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.add-transaction-btn {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #333;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.transaction-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#clear-transactions-btn,
+.delete-transaction-btn {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: #e74c3c;
+  color: white;
+  cursor: pointer;
+}
+
+.transaction-table-wrap {
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+.transaction-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.transaction-table th,
+.transaction-table td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: center;
+}
+
+.transaction-table th:nth-child(2),
+.transaction-table td:nth-child(2) {
+  text-align: left;
+}
+
+.income {
+  color: #2e9d59;
+  font-weight: bold;
+}
+
+.expense {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+#empty-message {
+  padding: 35px 0 15px;
+  color: #888;
+  text-align: center;
+}
+
+@media (max-width: 850px) {
+  .account-summary,
+  .transaction-form {
+    grid-template-columns: 1fr;
+  }
+}

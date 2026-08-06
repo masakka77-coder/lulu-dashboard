@@ -3,58 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>가계부</title>
-
+  <title>루루 가계부</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+  <main class="container">
+    <a href="index.html" class="back-link">← 허브로 돌아가기</a>
 
-<main class="container">
+    <header class="account-header">
+      <h1>📒 가계부</h1>
+      <p>월별 수입과 지출을 관리합니다.</p>
+    </header>
 
-<a href="index.html" class="back-link">← 허브로 돌아가기</a>
+    <section class="account-summary">
+      <div class="summary-card">
+        <span>이번 달 수입</span>
+        <strong id="income-total">0원</strong>
+      </div>
 
-<header>
-<h1>📒 가계부</h1>
-<p>월별 수입과 지출을 관리합니다.</p>
-</header>
+      <div class="summary-card">
+        <span>이번 달 지출</span>
+        <strong id="expense-total">0원</strong>
+      </div>
 
-<section class="summary">
-<h2>이번 달 잔액</h2>
-<h1 id="balance">0원</h1>
-</section>
+      <div class="summary-card balance-card">
+        <span>이번 달 잔액</span>
+        <strong id="balance-total">0원</strong>
+      </div>
+    </section>
 
-<section class="reward-grid">
+    <section class="account-panel">
+      <h2>거래 추가</h2>
 
-<div class="reward-card">
-<h2>수입</h2>
+      <form id="transaction-form" class="transaction-form">
+        <label>
+          날짜
+          <input type="date" id="transaction-date" required>
+        </label>
 
-<input
-type="number"
-id="income"
-placeholder="금액 입력">
+        <label>
+          구분
+          <select id="transaction-type">
+            <option value="expense">지출</option>
+            <option value="income">수입</option>
+          </select>
+        </label>
 
-<p id="income-view">0원</p>
+        <label>
+          내용
+          <input
+            type="text"
+            id="transaction-description"
+            placeholder="예: 식비, 쿠팡 급여"
+            required
+          >
+        </label>
 
-</div>
+        <label>
+          금액
+          <input
+            type="number"
+            id="transaction-amount"
+            min="1"
+            placeholder="금액 입력"
+            required
+          >
+        </label>
 
-<div class="reward-card">
-<h2>지출</h2>
+        <button type="submit" class="add-transaction-btn">
+          ＋ 거래 추가
+        </button>
+      </form>
+    </section>
 
-<input
-type="number"
-id="expense"
-placeholder="금액 입력">
+    <section class="account-panel">
+      <div class="transaction-title">
+        <h2>거래내역</h2>
+        <button type="button" id="clear-transactions-btn">
+          전체 삭제
+        </button>
+      </div>
 
-<p id="expense-view">0원</p>
+      <div class="transaction-table-wrap">
+        <table class="transaction-table">
+          <thead>
+            <tr>
+              <th>날짜</th>
+              <th>내용</th>
+              <th>구분</th>
+              <th>금액</th>
+              <th>삭제</th>
+            </tr>
+          </thead>
 
-</div>
+          <tbody id="transaction-list"></tbody>
+        </table>
 
-</section>
+        <p id="empty-message">아직 등록된 거래가 없습니다.</p>
+      </div>
+    </section>
+  </main>
 
-</main>
-
-<script src="js/account.js"></script>
-
+  <script src="js/account.js"></script>
 </body>
 </html>

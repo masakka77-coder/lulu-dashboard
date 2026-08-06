@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>가계부</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<main class="container">
+
+<a href="index.html" class="back-link">← 허브로 돌아가기</a>
+
+<header>
+<h1>📒 가계부</h1>
+<p>월별 수입과 지출을 관리합니다.</p>
+</header>
+
+<section class="summary">
+<h2>이번 달 잔액</h2>
+<h1 id="balance">0원</h1>
+</section>
+
+<section class="reward-grid">
+
+<div class="reward-card">
+<h2>수입</h2>
+
+<input
+type="number"
+id="income"
+placeholder="금액 입력">
+
+<p id="income-view">0원</p>
+
+</div>
+
+<div class="reward-card">
+<h2>지출</h2>
+
+<input
+type="number"
+id="expense"
+placeholder="금액 입력">
+
+<p id="expense-view">0원</p>
+
+</div>
+
+</section>
+
+</main>
+
+<script src="js/account.js"></script>
+
+</body>
+</html>

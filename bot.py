@@ -64,48 +64,73 @@ async def on_ready():
 
 from bs4 import BeautifulSoup  # 여기 오타 수정!
 
-# 3. 실시간 날씨 알리미
-@tasks.loop(time=time(hour=7, minute=0, tzinfo=kst))  # 아침 7시
+# 3. 실시간 날씨 알림
+async def get_weather():
+    url = (
+        "https://api.open-meteo.com/v1/forecast"
+        "?latitude=35.1796&longitude=129.0756"
+        "&current=temperature_2m,weather_code"
+        "&timezone=Asia%2FSeoul"
+    )
+
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+    data = response.json()["current"]
+
+    temp = data["temperature_2m"]
+    code = data["weather_code"]
+
+    weather_codes = {
+        0: "맑음 ☀️",
+        1: "대체로 맑음 🌤️",
+        2: "구름 조금 ⛅",
+        3: "흐림 ☁️",
+        45: "안개 🌫️",
+        48: "안개 🌫️",
+        51: "약한 이슬비 🌦️",
+        53: "이슬비 🌦️",
+        55: "강한 이슬비 🌧️",
+        61: "약한 비 🌧️",
+        63: "비 🌧️",
+        65: "강한 비 🌧️",
+        80: "소나기 🌦️",
+        81: "소나기 🌧️",
+        82: "강한 소나기 ⛈️",
+        95: "뇌우 ⛈️",
+    }
+
+    condition = weather_codes.get(code, "날씨 정보 확인 필요")
+    return temp, condition
+
+
+@tasks.loop(time=time(hour=7, minute=0, tzinfo=kst))
 async def weather_alarm():
     channel_id = 1529050764469735426
     channel = bot.get_channel(channel_id)
-    
+
     if channel:
-        url = "https://search.naver.com/search.naver?query=날씨"
-        headers = {'User-Agent': 'Mozilla/5.0'}
-        response = requests.get(url, headers=headers)
-        
-        if response.status_code == 200:
-                soup = BeautifulSoup(response.text, 'html.parser')
-                temp = soup.select_one('div.temperature_text')
-                summary = soup.select_one('p.summary')
-                
-                temp_text = temp.get_text(strip=True) if temp else "온도 정보 없음"
-                # separator=" "를 추가해 텍스트들이 붙어 나오는 걸 막아줌!
-                summary_text = summary.get_text(separator=" ", strip=True) if summary else "상태 정보 없음"
-                
-                text = f"☀️ 루루야, 날씨 브리핑이다구!\n🌡️ {temp_text}\n📌 상태: {summary_text}"
-                await channel.send(text)
-         
+        try:
+            temp, condition = await get_weather()
+            await channel.send(
+                f"🌞 루루야, 날씨 브리핑이다구!\n"
+                f"🌡️ 부산 현재 {temp}°C\n"
+                f"📌 {condition}"
+            )
+        except Exception as e:
+            await channel.send(f"날씨 정보를 불러오지 못했어 😵\n`{e}`")
+
+
 @bot.command()
 async def 날씨(ctx):
-    url = "https://search.naver.com/search.naver?query=날씨"
-    headers = {'User-Agent': 'Mozilla/5.0'}
-    response = requests.get(url, headers=headers)
-    
-    if response.status_code == 200:
-        soup = BeautifulSoup(response.text, 'html.parser')
-        temp = soup.select_one('div.temperature_text')
-        summary = soup.select_one('p.summary')
-        
-        temp_text = temp.get_text(strip=True) if temp else "온도 정보 없음"
-        # separator=" "를 추가해 텍스트들이 붙어 나오는 걸 막아줌!
-        summary_text = summary.get_text(separator=" ", strip=True) if summary else "상태 정보 없음"
-        
-        text = f"☀️ 루루야, 날씨 브리핑이다구!\n🌡️ {temp_text}\n📌 상태: {summary_text}"
-        await ctx.send(text)
-    else:
-        await ctx.send("날씨 정보를 불러오지 못했어 ㅠㅠ")       
+    try:
+        temp, condition = await get_weather()
+        await ctx.send(
+            f"🌞 루루야, 부산 날씨야!\n"
+            f"🌡️ 현재 {temp}°C\n"
+            f"📌 {condition}"
+        )
+    except Exception as e:
+        await ctx.send(f"날씨 정보를 불러오지 못했어 😵\n`{e}`")       
 
 # on_ready 함수 안에는 이걸 넣어줘!
 @bot.event

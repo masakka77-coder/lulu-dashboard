@@ -68,7 +68,59 @@ function renderNotices() {
 
   noticeCount.textContent = `${notices.length}건`;
 }
+async function updateWeatherNotice() {
+  try {
+    const url =
+      "https://api.open-meteo.com/v1/forecast" +
+      "?latitude=35.1796&longitude=129.0756" +
+      "&current=temperature_2m,weather_code" +
+      "&timezone=Asia%2FSeoul";
 
+    const response = await fetch(url);
+    const data = await response.json();
+
+    const temp = data.current.temperature_2m;
+    const code = data.current.weather_code;
+
+    const weatherCodes = {
+      0: ["☀️", "맑음"],
+      1: ["🌤️", "대체로 맑음"],
+      2: ["⛅", "구름 조금"],
+      3: ["☁️", "흐림"],
+      45: ["🌫️", "안개"],
+      48: ["🌫️", "안개"],
+      51: ["🌦️", "약한 이슬비"],
+      53: ["🌦️", "이슬비"],
+      55: ["🌧️", "강한 이슬비"],
+      61: ["🌧️", "약한 비"],
+      63: ["🌧️", "비"],
+      65: ["🌧️", "강한 비"],
+      80: ["🌦️", "소나기"],
+      81: ["🌦️", "소나기"],
+      82: ["⛈️", "강한 소나기"],
+      95: ["⛈️", "뇌우"]
+    };
+
+    const weather = weatherCodes[code] || ["🌡️", "날씨 확인"];
+
+    notices[2] = {
+      icon: weather[0],
+      text: `부산 ${temp}°C · ${weather[1]}`
+    };
+
+    renderNotices();
+
+  } catch (error) {
+    notices[2] = {
+      icon: "⚠️",
+      text: "부산 날씨 불러오기 실패"
+    };
+
+    renderNotices();
+  }
+}
+
+updateWeatherNotice();
 noticeToggle.addEventListener("click", () => {
   noticeList.classList.toggle("collapsed");
 

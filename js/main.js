@@ -8,15 +8,20 @@ function updateClock() {
 
     const date = now.toLocaleDateString("ko-KR", {
         year: "numeric",
-        month: "long",
-        day: "numeric",
-        weekday: "long"
+        month: "2-digit",
+        day: "2-digit",
+        weekday: "short"
     });
 
-    const time = now.toLocaleTimeString("ko-KR");
+    const time = now.toLocaleTimeString("ko-KR", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+    });
 
-    document.getElementById("clock").textContent =
-        `${date} | ${time}`;
+    document.querySelector(".date-part").textContent = date;
+    document.querySelector(".time-part").textContent = time;
 }
 
 // 처음 실행

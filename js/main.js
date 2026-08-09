@@ -1,6 +1,5 @@
 // 제목 변경
-const title = document.getElementById("title");
-title.textContent = "😎 루루 대시보드";
+
 
 // 현재 시간 표시
 function updateClock() {

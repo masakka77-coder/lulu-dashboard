@@ -55,22 +55,57 @@ const notices = [
 
 const noticeCount = document.getElementById("notice-count");
 
+const CALENDAR_STORAGE_KEY = "luluCalendarEvents";
+
+function getLocalDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function getTodayCalendarNotices() {
+  try {
+    const savedEvents = JSON.parse(localStorage.getItem(CALENDAR_STORAGE_KEY) || "[]");
+    const today = getLocalDateKey();
+
+    return savedEvents
+      .filter((event) => event.date === today)
+      .sort((a, b) => (a.time || "23:59").localeCompare(b.time || "23:59"))
+      .map((event) => ({
+        icon: "📅",
+        text: `${event.time ? `${event.time} ` : ""}${event.title}`,
+        calendar: true
+      }));
+  } catch (error) {
+    console.warn("캘린더 일정을 불러오지 못했습니다.", error);
+    return [];
+  }
+}
+
 
 function renderNotices() {
   noticeList.innerHTML = "";
 
-  notices.forEach((notice, index) => {
+  const allNotices = [
+    notices[0],
+    ...getTodayCalendarNotices(),
+    ...notices.slice(1)
+  ];
+
+  allNotices.forEach((notice, index) => {
     const item = document.createElement("div");
     item.className =
       "notice" +
       (notice.urgent ? " urgent" : "") +
-      (index >= 3 ? " extra" : "");
+      (index >= 3 ? " extra" : "") +
+      (notice.calendar ? " calendar-notice" : "");
 
     item.textContent = `${notice.icon} ${notice.text}`;
     noticeList.appendChild(item);
   });
 
-  noticeCount.textContent = `${notices.length}건`;
+  noticeCount.textContent = `${allNotices.length}건`;
 }
 async function updateWeatherNotice() {
   try {

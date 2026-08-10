@@ -2181,3 +2181,118 @@ body.dark-mode .lulu-logo-img {
 body:not(.dark-mode) .lulu-logo-img {
   mix-blend-mode: multiply;
 }
+
+/* 캘린더 진입 카드와 오늘 일정 */
+.calendar-entry-card {
+  border: 1px solid rgba(113, 134, 111, 0.3);
+  background: linear-gradient(145deg, #fff, #f6f8f2);
+}
+
+.calendar-entry-card .icon {
+  background: #e5ece0;
+}
+
+.notice.calendar-notice {
+  color: #587056;
+  font-weight: 700;
+}
+
+body.dark-mode .calendar-entry-card {
+  border-color: #536451;
+  background: linear-gradient(145deg, #2c323a, #303930);
+}
+
+body.dark-mode .notice.calendar-notice {
+  color: #b9d3b4;
+}
+
+/* ==================================================
+   메인 화면 한눈에 보기: 데스크톱 세로 간격 압축
+   ================================================== */
+@media (min-width: 701px) {
+  .hero-header {
+    row-gap: 6px !important;
+    padding: 0 20px 8px !important;
+  }
+
+  .hero-header .dashboard-brand.lulu-logo {
+    width: 220px !important;
+    margin: -8px auto -58px !important;
+  }
+
+  .hero-header .date-time-widget {
+    gap: 8px !important;
+    padding: 8px 16px !important;
+    min-height: 38px;
+  }
+
+  #theme-button {
+    padding: 8px 13px !important;
+    min-height: 38px;
+  }
+
+  .hero-header > p {
+    margin: 0 !important;
+    font-size: 0.9rem;
+  }
+
+  .notice-board {
+    margin: 8px auto 6px;
+    padding: 14px 20px;
+    border-radius: 20px;
+  }
+
+  .notice-header {
+    margin-bottom: 6px;
+  }
+
+  .notice-header h2 {
+    font-size: 1.18rem;
+  }
+
+  .notice-list .notice:first-child {
+    margin: 7px 0 3px;
+    padding: 8px 11px;
+  }
+
+  .notice-list .notice:not(:first-child) {
+    padding: 6px 8px;
+  }
+
+  #notice-toggle {
+    margin-top: 7px;
+  }
+
+  .dashboard-grid {
+    gap: 12px;
+    margin: 12px auto;
+  }
+
+  .dashboard-card {
+    min-height: 112px;
+    padding: 15px 18px;
+    border-radius: 20px;
+  }
+
+  .dashboard-card .icon {
+    width: 38px;
+    height: 38px;
+    padding: 7px;
+    margin-bottom: 7px;
+    border-radius: 12px;
+  }
+
+  .dashboard-card h2 {
+    margin-bottom: 5px;
+    font-size: 1.12rem;
+  }
+
+  .dashboard-card p {
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+
+  footer {
+    padding: 10px 20px 14px;
+  }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>루루 캘린더</title>
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/calendar-diary.css">
+</head>
+<body>
+  <main class="calendar-page">
+    <header class="calendar-header">
+      <a class="back-link" href="index.html">← 대시보드</a>
+      <div class="calendar-title-wrap">
+        <img class="calendar-mascot" src="assets/lulu_cat_png_set/cat_peek_wink.png" alt="">
+        <div>
+          <p class="eyebrow">루루의 작은 기록장</p>
+          <h1>루루 캘린더</h1>
+          <p>하루의 약속과 기억을 차곡차곡 모아두는 곳</p>
+        </div>
+      </div>
+      <button id="add-event-top" class="primary-button" type="button">＋ 일정 등록</button>
+    </header>
+
+    <section class="planner-card">
+      <div class="calendar-panel">
+        <div class="calendar-toolbar">
+          <div class="month-controls">
+            <button id="prev-month" class="icon-button" type="button" aria-label="이전 달">‹</button>
+            <button id="today-button" class="soft-button" type="button">오늘</button>
+            <button id="next-month" class="icon-button" type="button" aria-label="다음 달">›</button>
+          </div>
+          <h2 id="month-title" aria-live="polite"></h2>
+          <span class="doodle" aria-hidden="true">✦ 오늘도 천천히 〰</span>
+        </div>
+
+        <div class="weekday-row" aria-hidden="true">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="월간 달력"></div>
+      </div>
+
+      <aside class="day-panel">
+        <div class="day-panel-heading">
+          <div>
+            <p class="eyebrow">선택한 날의 기록</p>
+            <h2 id="selected-date-title"></h2>
+          </div>
+          <span id="selected-count" class="count-badge">0건</span>
+        </div>
+        <div id="event-list" class="event-list"></div>
+        <button id="add-event-empty" class="soft-button add-empty-button" type="button">＋ 이 날짜에 일정 추가</button>
+        <div class="planner-tip">오늘 일정은 메인 화면의 ‘오늘의 알림’에도 자동으로 보여요.</div>
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="event-dialog" class="event-dialog">
+    <form id="event-form" method="dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">일정 한 줄 남기기</p>
+          <h2 id="dialog-title">일정 등록</h2>
+        </div>
+        <button id="close-dialog" class="close-button" type="button" aria-label="닫기">×</button>
+      </div>
+      <input id="event-id" type="hidden">
+      <label>날짜<input id="event-date" type="date" required></label>
+      <label>시간<input id="event-time" type="time"></label>
+      <label>제목<input id="event-title" type="text" maxlength="50" placeholder="예: 병원 예약" required></label>
+      <label>간단한 메모<textarea id="event-memo" maxlength="200" rows="3" placeholder="챙길 것, 장소 등을 적어두세요."></textarea></label>
+      <div class="form-actions">
+        <button id="delete-event" class="danger-button" type="button">삭제</button>
+        <span class="action-spacer"></span>
+        <button id="cancel-dialog" class="soft-button" type="button">취소</button>
+        <button class="primary-button" type="submit">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/calendar.js"></script>
+</body>
+</html>

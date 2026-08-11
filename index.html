@@ -1,96 +1,12 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>루루 대시보드</title>
-
-  <link rel="stylesheet" href="css/style.css">
-
-
-</head>
-
-<body>
-<header class="hero-header">
-<div class="dashboard-brand lulu-logo">
-  <img src="assets/lulu-logo.png"
-       class="lulu-logo-img"
-       alt="루루 대시보드">
-</div>
-
-</div>
-
-
-  <div id="clock" class="date-time-widget">
-    <span class="date-icon">🗓️</span>
-    <span class="date-part"></span>
-    <span class="separator">|</span>
-    <span class="time-icon">🕒</span>
-    <span class="time-part"></span>
-  </div>
-
-  <p class="hero-subtitle">
-    생활 기록과 알림을 한곳에서 관리하는 개인 허브
-  </p>
-
-  <button id="theme-button">🌙 다크모드</button>
-</header>
-<section class="notice-board">
-  <div class="notice-header">
-    <h2>🔔 오늘의 알림</h2>
-    <span id="notice-count">6건</span>
-  </div>
-
-  <div id="notice-list" class="notice-list collapsed">
-   
-  </div>
-
-  <button id="notice-toggle" type="button">
-    ▼ 전체 알림 보기
-  </button>
-</section>
-  
-  <main class="dashboard-grid">
-    <a class="dashboard-card" href="reward.html">
-      <img src="assets/icons/reward-new.svg" class="icon" alt="리워드 관리">
-      <h2>리워드 관리</h2>
-      <p>앱별 포인트와 월간 수익을 기록합니다.</p>
-    </a>
-
-    <a class="dashboard-card" href="work.html">
-      <img src="assets/icons/attendance.svg" class="icon" alt="출근 관리">
-      <h2>출근 관리</h2>
-      <p>쿠팡과 컬리 근무일 및 예상 수입을 확인합니다.</p>
-    </a>
-
-    <a class="dashboard-card" href="account.html">
-    <img src="assets/icons/credit-card.svg" class="icon" alt="가계부">
-    <h2>가계부</h2>
-    <p>월별 수입과 지출 내역을 관리합니다.</p>
-    </a>
-
-    <a class="dashboard-card calendar-entry-card" href="calendar.html">
-      <img src="assets/icons/calendar.svg" class="icon" alt="캘린더">
-      <h2>캘린더</h2>
-      <p>월간 일정과 오늘의 약속을 관리합니다.</p>
-    </a>
-
-    <a class="dashboard-card" href="game.html">
-      <img src="assets/icons/gamepad.svg" class="icon" alt="게임 알림">
-      <h2>게임 알림</h2>
-      <p>곰사냥과 주요 게임 일정을 확인합니다.</p>
-    </a>
-
-    <a class="dashboard-card" href="laftel_dashboard.html">
-      <img src="assets/icons/anime-tv.svg" class="icon" alt="라프텔">
-      <h2>라프텔 신작</h2>
-      <p>찜한 작품과 신작 목록을 확인합니다.</p>
-    </a>
-  </main>
-
-  <footer>
-    루루 대시보드 · 2026
-  </footer>
-  <script src="js/main.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>루루 대시보드</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard-diary.css"></head>
+<body class="dashboard-home">
+<header class="home-header"><div class="header-inner"><a class="home-brand" href="index.html"><img src="assets/lulu-logo.png" alt="루루 대시보드"></a><div class="header-center"><div id="clock" class="date-time-widget"><span class="date-part"></span><span class="header-divider"></span><span class="clock-mark">◷</span><span class="time-part"></span></div><p>생활 기록과 알림을 한곳에서 관리하는 루루만의 공간 <span>♥</span></p></div><div class="header-actions"><button id="theme-button" class="theme-button" type="button">☾ 다크모드</button><a class="header-icon-button" href="account.html" aria-label="설정"><img src="assets/icons/settings.svg" alt=""></a><a class="header-icon-button" href="index.html" aria-label="나가기"><img src="assets/icons/external-link.svg" alt=""></a></div></div></header>
+<section class="notice-board"><div class="notice-header"><h2>오늘의 알림</h2><span id="notice-count">0건</span></div><div id="notice-list" class="notice-list collapsed"></div><button id="notice-toggle" type="button">전체 보기</button></section>
+<main class="dashboard-grid">
+<article class="diary-card reward-main-card"><span class="card-pin pin-green"></span><div class="card-heading"><img src="assets/icons/reward-new.svg" alt=""><h2>리워드 관리</h2></div><div id="reward-summary" class="reward-summary" aria-live="polite"></div><a class="card-button" href="reward.html">자세히 보기 <span>→</span></a></article>
+<article class="diary-card calendar-main-card"><span class="card-pin pin-coral"></span><div class="card-heading calendar-heading"><div><img src="assets/icons/calendar.svg" alt=""><h2>캘린더</h2></div><a class="mini-link" href="calendar.html">월 보기</a></div><div class="calendar-card-body"><div class="mini-calendar-wrap"><div class="mini-month"><button id="mini-prev" type="button" aria-label="이전 달">‹</button><strong id="mini-month-title"></strong><button id="mini-next" type="button" aria-label="다음 달">›</button></div><div class="mini-weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div id="mini-calendar" class="mini-calendar"></div></div><a id="dday-link" class="dday-panel" href="calendar.html"><div><span>D-Day</span><b id="dday-count">없음</b></div><strong id="dday-title">표시할 일정을 골라주세요</strong><time id="dday-date"></time><p id="dday-memo">캘린더에서 D-Day로 체크할 수 있어요.</p></a></div></article>
+<article class="diary-card laftel-main-card"><span class="masking-tape tape-pink"></span><div class="card-heading"><img src="assets/icons/anime-tv.svg" alt=""><h2>라프텔 신작</h2></div><p class="section-kicker">신작 목록 미리보기</p><div class="anime-preview"><a href="https://laftel.net/item/46197" target="_blank" rel="noopener"><img src="https://thumbnail.laftel.net/items/full/6c0aa420-8feb-43e6-af54-ccf478cfbdb2.jpg" alt=""><span><strong>최강 찌꺼기 황자의 암약 제위 쟁탈전</strong><small>액션 · 판타지</small></span></a><a href="https://laftel.net/item/46215" target="_blank" rel="noopener"><img src="https://thumbnail.laftel.net/items/full/6071183d-7362-4fd7-b0a4-dcab50c4d1c9.jpg" alt=""><span><strong>해골기사님은 지금 이세계 모험 중 Ⅱ</strong><small>이세계 · 액션 · 판타지</small></span></a><a href="https://laftel.net/item/46220" target="_blank" rel="noopener"><img src="https://thumbnail.laftel.net/items/full/670857ba-6ce7-4336-8ac6-758aa2330dab.jpg" alt=""><span><strong>천막의 자두가르</strong><small>시대물 · 드라마</small></span></a></div><a class="card-button" href="laftel_dashboard.html">라프텔 바로가기 <span>→</span></a></article>
+<article class="diary-card minigame-main-card"><span class="masking-tape tape-blue"></span><div class="card-heading"><img src="assets/icons/gamepad.svg" alt=""><h2>미니게임 모음</h2></div><div class="game-preview"><div class="game-slot pink"><img src="assets/icons/heart.svg" alt=""><span>슬라임 키우기</span><small>추가 예정</small></div><div class="game-slot green"><img src="assets/icons/play.svg" alt=""><span>공룡 달리기</span><small>추가 예정</small></div><div class="game-slot purple"><img src="assets/icons/upload.svg" alt=""><span>우주선 피하기</span><small>추가 예정</small></div><div class="game-slot yellow"><img src="assets/icons/gift.svg" alt=""><span>보물찾기</span><small>추가 예정</small></div></div><a class="card-button" href="minigames.html">게임 모아보기 <span>→</span></a></article>
+<article class="diary-card memo-main-card"><span class="masking-tape tape-yellow"></span><div class="card-heading memo-heading"><div><img src="assets/icons/file.svg" alt=""><h2>메모 / 포스트잇</h2></div><a class="mini-link" href="memo.html">전체 보기 →</a></div><div id="memo-preview" class="memo-preview"></div><form id="quick-memo-form" class="quick-memo-form"><input id="quick-memo-input" type="text" maxlength="120" placeholder="빠르게 메모를 남겨보세요…" autocomplete="off" aria-label="빠른 메모"><button type="submit">저장</button></form></article>
+<article class="diary-card coming-card"><span class="masking-tape tape-green"></span><div class="card-heading"><img src="assets/icons/star.svg" alt=""><h2>준비중</h2></div><div class="coming-inner"><img src="assets/lulu_cat_png_set/cat_box.png" alt="상자에서 기다리는 루루 고양이"><strong>새로운 기능이<br>곧 찾아옵니다!</strong><span>· · ·</span></div></article>
+</main><footer class="home-footer"><span id="footer-weather">부산 날씨 확인 중…</span><span>루루 대시보드 v.1.1.1</span><span>데이터는 브라우저에 안전하게 저장됩니다.</span></footer><script src="js/main.js"></script></body></html>

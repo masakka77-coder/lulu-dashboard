@@ -9,8 +9,11 @@ const form = document.getElementById("event-form");
 const deleteButton = document.getElementById("delete-event");
 
 let events = loadEvents();
-let selectedDate = toDateKey(new Date());
-let viewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+const requestedDate = new URLSearchParams(location.search).get("date");
+const validRequestedDate = /^\d{4}-\d{2}-\d{2}$/.test(requestedDate || "") ? requestedDate : null;
+let selectedDate = validRequestedDate || toDateKey(new Date());
+const initialDate = parseDateKey(selectedDate);
+let viewDate = new Date(initialDate.getFullYear(), initialDate.getMonth(), 1);
 
 function toDateKey(date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -117,6 +120,12 @@ function renderDayPanel() {
     content.className = "event-content";
     const title = document.createElement("strong");
     title.textContent = event.title;
+    if (event.isDday) {
+      const badge = document.createElement("em");
+      badge.className = "dday-event-badge";
+      badge.textContent = "D-Day";
+      title.appendChild(badge);
+    }
     content.appendChild(title);
     if (event.memo) {
       const memo = document.createElement("small");
@@ -144,6 +153,7 @@ function openEventDialog(event = null) {
   document.getElementById("event-time").value = event?.time || "";
   document.getElementById("event-title").value = event?.title || "";
   document.getElementById("event-memo").value = event?.memo || "";
+  document.getElementById("event-dday").checked = Boolean(event?.isDday);
   document.getElementById("dialog-title").textContent = event ? "일정 수정" : "일정 등록";
   deleteButton.hidden = !event;
   dialog.showModal();
@@ -162,7 +172,8 @@ form.addEventListener("submit", (event) => {
     date: document.getElementById("event-date").value,
     time: document.getElementById("event-time").value,
     title: document.getElementById("event-title").value.trim(),
-    memo: document.getElementById("event-memo").value.trim()
+    memo: document.getElementById("event-memo").value.trim(),
+    isDday: document.getElementById("event-dday").checked
   };
   if (!savedEvent.title || !savedEvent.date) return;
   events = id ? events.map((item) => item.id === id ? savedEvent : item) : [...events, savedEvent];

@@ -1,0 +1,195 @@
+@font-face{font-family:"Gmarket Sans";font-style:normal;font-weight:500;font-display:swap;src:url("../assets/fonts/gmarket-sans-medium.woff") format("woff")}
+@font-face{font-family:"Noto Sans KR";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/noto-sans-kr-korean-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans KR";font-style:normal;font-weight:600;font-display:swap;src:url("../assets/fonts/noto-sans-kr-korean-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans KR";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fonts/noto-sans-kr-korean-700-normal.woff2") format("woff2")}
+
+:root{
+  --paper:#fffaf3;--card:#fffefb;--ink:#39342f;--muted:#8b8279;--line:#eadfd2;
+  --sage:#7f9b70;--sage-dark:#587a4f;--pink:#ffe5e9;--mint:#e7f2df;
+  --lav:#eee7fb;--yellow:#fff0bd;--coral:#ea7b69;--shadow:0 7px 18px rgba(87,66,46,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+
+/* HOME PAGE COLLISION GUARD
+   css/style.css contains legacy global header/footer/#theme-button rules.
+   Reset them here so the dashboard header keeps the intended alignment. */
+body.dashboard-home .home-header{padding:0;text-align:left}
+body.dashboard-home .home-footer{padding:0;text-align:left}
+body.dashboard-home #theme-button{margin:0}
+body.dashboard-home .home-header p{padding:0}
+
+body.dashboard-home{
+  --page-width:1460px;--side:48px;--card-h:294px;
+  min-height:100vh;color:var(--ink);font-family:"Gmarket Sans","Noto Sans KR","Malgun Gothic",sans-serif;
+  background:
+    radial-gradient(circle at 5% 26%,rgba(230,188,183,.18) 0 1.5px,transparent 2px) 0 0/36px 36px,
+    radial-gradient(circle at 91% 81%,rgba(128,156,111,.12) 0 1.4px,transparent 2px) 0 0/48px 48px,
+    var(--paper);
+  overflow-x:hidden;
+}
+body.dashboard-home::before,body.dashboard-home::after{content:"♡  ·  ✦  〰  ·  ✧";position:fixed;z-index:0;color:#c8bbaa;opacity:.12;font-size:22px;letter-spacing:11px;pointer-events:none}
+body.dashboard-home::before{left:24px;bottom:102px;transform:rotate(-8deg)}
+body.dashboard-home::after{right:12px;top:250px;transform:rotate(84deg)}
+.home-header,.notice-board,.dashboard-grid,.home-footer{position:relative;z-index:1}
+
+/* HEADER */
+.home-header{height:112px;background:rgba(255,253,248,.95);border-bottom:1px solid var(--line)}
+.header-inner{width:min(var(--page-width),calc(100% - var(--side)*2));height:100%;margin:auto;display:grid;grid-template-columns:300px 1fr 300px;align-items:center}
+.home-brand{width:255px;height:104px;display:flex;align-items:center;justify-content:flex-start;overflow:hidden}
+.home-brand img{width:238px;height:100px;object-fit:contain;object-position:left center;display:block;transform:none}
+.header-center{text-align:center;align-self:center;transform:translateY(-1px)}
+.date-time-widget{display:flex;align-items:center;justify-content:center;gap:14px;color:#27354a;font-family:"Gmarket Sans","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+.date-time-widget .date-part,.date-time-widget .time-part{font-size:18px;font-weight:500}
+.header-divider{width:1px;height:24px;background:#ddd3c8}.clock-mark{font-size:22px;color:#3e413f}
+.header-center p{margin:9px 0 0;font:400 13px/1.35 "Noto Sans KR",sans-serif;color:#887e75}
+.header-center p span{color:#e88c98}
+.header-actions{justify-self:end;display:flex;align-items:center;gap:12px;height:44px}
+.theme-button{margin:0;height:42px;padding:0 19px;border:1px solid #eadac6;border-radius:999px;background:#fffaf0;box-shadow:0 3px 10px rgba(98,73,45,.06);font:500 13px "Gmarket Sans",sans-serif;color:#39342f;cursor:pointer}
+.header-icon-button{width:42px;height:42px;margin:0;display:grid;place-items:center;border-left:1px solid transparent;border-radius:12px}
+.header-icon-button img{width:23px;height:23px}.header-icon-button:hover{background:#f7f0e7}
+
+/* NOTICE */
+.notice-board{width:min(var(--page-width),calc(100% - var(--side)*2));height:56px;margin:18px auto 0;padding:0 18px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.9);box-shadow:0 4px 13px rgba(94,72,52,.045)}
+.notice-header{display:flex;align-items:center;gap:8px;position:relative;white-space:nowrap}.notice-header h2{margin:0;font-size:13px;font-weight:500}.notice-header h2::before{content:"◇";margin-right:7px;color:#f0a071}.notice-header #notice-count{font:600 12px "Noto Sans KR",sans-serif;color:#6d8c5f}
+.notice-header::after{content:"";position:absolute;left:4px;bottom:-8px;width:72px;height:3px;border-radius:3px;background:#f2bf37}
+.notice-list{min-width:0;display:flex;align-items:center;gap:10px;overflow-x:auto;scrollbar-width:none}.notice-list::-webkit-scrollbar{display:none}.notice{flex:0 0 auto;padding:5px 10px;border-radius:999px;font:400 11px "Noto Sans KR",sans-serif;color:#625b55}.notice.urgent{background:#fff0f2;color:#df4e50;font-weight:700}.notice.calendar-notice{background:#edf5e9;color:#597652}.notice-list.collapsed .extra{display:none}
+#notice-toggle{height:34px;padding:0 15px;border:1px solid #eadfd3;border-radius:10px;background:#fffdfa;font:500 11px "Gmarket Sans",sans-serif;color:#4f4943;cursor:pointer}
+
+/* GRID / CARDS */
+.dashboard-grid{width:min(var(--page-width),calc(100% - var(--side)*2));height:608px;margin:18px auto 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,var(--card-h));gap:20px 22px}
+.diary-card{position:relative;min-width:0;min-height:0;height:var(--card-h);padding:18px 20px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.94);box-shadow:var(--shadow);overflow:visible}
+.card-heading,.card-heading>div{display:flex;align-items:center;gap:10px}.card-heading{min-height:29px;margin-bottom:12px}.card-heading h2{margin:0;font:500 17px/1.2 "Gmarket Sans","Noto Sans KR",sans-serif;letter-spacing:-.015em}.card-heading img{width:24px;height:24px;object-fit:contain}.calendar-heading,.memo-heading{justify-content:space-between}.mini-link{padding:7px 12px;border-radius:999px;background:#f8f3ea;color:#5f5851;text-decoration:none;font:500 10px "Gmarket Sans",sans-serif}
+.card-button{height:34px;min-height:34px;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #e8ddcf;border-radius:999px;background:#fffaf2;color:#364739;text-decoration:none;font:500 11px "Gmarket Sans",sans-serif}
+.card-button:hover,.mini-link:hover{filter:brightness(.98)}
+
+/* UNIFIED REALISTIC THUMBTACK — same silhouette, color may differ */
+.card-pin{position:absolute;z-index:6;top:-10px;left:50%;width:17px;height:17px;transform:translateX(-50%);border:1px solid rgba(69,48,35,.18);border-radius:50%;box-shadow:0 2px 4px rgba(44,32,24,.25),inset 3px 3px 3px rgba(255,255,255,.48),inset -2px -2px 3px rgba(70,44,29,.16)}
+.card-pin::before{content:"";position:absolute;left:5px;top:13px;width:6px;height:7px;background:inherit;clip-path:polygon(22% 0,78% 0,62% 100%,38% 100%);filter:brightness(.86)}
+.card-pin::after{content:"";position:absolute;left:8px;top:19px;width:1px;height:9px;background:linear-gradient(#756d66,#e1dbd5 54%,#6e6760);transform:rotate(8deg);transform-origin:top center;box-shadow:1px 0 rgba(255,255,255,.3)}
+.pin-green{background:#79a16b}.pin-coral{background:#e77962}
+
+/* WASHI TAPE — torn edge + translucent paper + dotted print */
+.masking-tape{position:absolute;z-index:5;top:-9px;right:14px;width:62px;height:23px;opacity:.72;transform:rotate(13deg);clip-path:polygon(0 18%,6% 3%,13% 14%,20% 1%,28% 13%,36% 0,44% 12%,53% 1%,62% 13%,70% 0,79% 12%,88% 2%,100% 16%,97% 86%,90% 98%,82% 88%,73% 100%,64% 88%,55% 99%,47% 89%,38% 100%,29% 88%,20% 99%,11% 88%,2% 96%);box-shadow:0 2px 4px rgba(76,54,37,.1)}
+.masking-tape::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.52) 0 1.4px,transparent 1.7px) 2px 2px/10px 10px,linear-gradient(100deg,rgba(255,255,255,.22),transparent 48%,rgba(93,65,42,.07));mix-blend-mode:soft-light}
+.masking-tape::after{content:"";position:absolute;inset:3px 2px;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(96,72,52,.04)}
+.tape-pink{background:#f2b8c5}.tape-blue{background:#8fd2ef}.tape-yellow{background:#f4cd58}.tape-green{background:#a8cb93}
+
+/* REWARD */
+.reward-summary{display:grid;gap:8px;margin-bottom:10px}.reward-row{position:relative;height:54px;padding:8px 14px 8px 52px;display:flex;align-items:center;justify-content:space-between;border:1px solid #ece1d4;border-radius:14px;background:#fffdf8}.reward-row span{display:flex;flex-direction:column;gap:2px}.reward-row b{font:500 12px "Gmarket Sans",sans-serif}.reward-row small{font:400 9px "Noto Sans KR",sans-serif;color:#8d857d}.reward-row strong{font:600 15px "Noto Sans KR",sans-serif;color:#4d8149}
+.reward-row::before{position:absolute;left:16px;top:50%;width:25px;height:25px;display:grid;place-items:center;transform:translateY(-50%);border-radius:50%;color:#fff;font:700 13px/1 "Noto Sans KR",sans-serif;box-shadow:inset 1px 1px 2px rgba(255,255,255,.42)}
+.reward-row:nth-child(1)::before{content:"♣";background:#78ad67;font-size:14px}.reward-row:nth-child(2){background:#fcfaff;border-color:#eee7f6}.reward-row:nth-child(2)::before{content:"S";background:#9368c2}.reward-row:nth-child(2) strong{color:#6945a1}.reward-row:nth-child(3)::before{content:"C";background:#f1ad17}.reward-row:nth-child(3) strong{color:#e29a08}
+
+/* CALENDAR */
+.calendar-card-body{min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(145px,.82fr);gap:14px}.mini-calendar-wrap{min-width:0}.mini-month{height:28px;display:flex;justify-content:space-between;align-items:center}.mini-month button{width:24px;height:24px;border:0;background:none;color:var(--ink);font-size:21px;cursor:pointer}.mini-month strong{font:500 12px "Gmarket Sans",sans-serif}.mini-weekdays,.mini-calendar{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.mini-weekdays{margin-top:4px;font:400 8px "Noto Sans KR",sans-serif;color:#756d65}.mini-weekdays span:first-child{color:#e05353}.mini-calendar{margin-top:3px;row-gap:1px}.mini-calendar a{position:relative;height:22px;display:grid;place-items:center;border-radius:50%;font:500 9px "Gmarket Sans",sans-serif;color:#413b36;text-decoration:none}.mini-calendar a.outside{color:#bbb3ab}.mini-calendar a.today{background:var(--sage);color:#fff;font-weight:500}.mini-calendar a.has-event::after{content:"";position:absolute;bottom:0;width:3px;height:3px;border-radius:50%;background:#cf7b68}
+.dday-panel{min-width:0;padding:13px;display:flex;flex-direction:column;border:1px solid #f0e5d8;border-radius:17px;background:#fff9f0;color:var(--ink);text-decoration:none}.dday-panel>div{display:flex;align-items:center;justify-content:space-between}.dday-panel>div span{font:500 17px "Gmarket Sans",sans-serif}.dday-panel>div b{padding:4px 8px;border:1px solid #f1a19d;border-radius:999px;color:#df4f4c;font:600 10px "Noto Sans KR",sans-serif}.dday-panel>strong{margin-top:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13px "Gmarket Sans",sans-serif}.dday-panel time{margin-top:5px;font:400 10px "Noto Sans KR",sans-serif;color:#6e655d}.dday-panel p{margin:auto 0 0;font:400 9px/1.55 "Noto Sans KR",sans-serif;color:#82776d;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* LAFTEL */
+.section-kicker{margin:-4px 0 5px;font:400 9px "Noto Sans KR",sans-serif;color:#7b726a}.anime-preview{min-height:0;display:grid;gap:2px;margin-bottom:8px}.anime-preview a{height:47px;padding:3px 0;display:flex;align-items:center;gap:10px;border-bottom:1px solid #eee5db;color:var(--ink);text-decoration:none}.anime-preview img{width:40px;height:40px;border-radius:8px;object-fit:cover}.anime-preview span{min-width:0;display:flex;flex-direction:column;gap:2px}.anime-preview strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 10px "Gmarket Sans",sans-serif}.anime-preview small{font:400 8px "Noto Sans KR",sans-serif;color:#8a8279}
+
+/* MINIGAME */
+.game-preview{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:10px}.game-slot{min-width:0;padding:12px 5px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(193,173,155,.25);border-radius:14px;text-align:center}.game-slot img{width:38px;height:38px}.game-slot span{font:500 10px/1.3 "Gmarket Sans",sans-serif;white-space:nowrap}.game-slot small{padding:3px 6px;border-radius:999px;background:rgba(255,255,255,.76);font:400 7px "Noto Sans KR",sans-serif;color:#70665d}.game-slot.pink{background:var(--pink)}.game-slot.green{background:var(--mint)}.game-slot.purple{background:var(--lav)}.game-slot.yellow{background:var(--yellow)}
+
+/* MEMO */
+.memo-preview{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:1px 2px 10px;align-items:stretch}.memo-note{position:relative;min-width:0;padding:25px 12px 10px;display:flex;flex-direction:column;border:1px solid rgba(159,127,86,.08);box-shadow:2px 5px 8px rgba(73,57,43,.13);transform:rotate(-1.6deg);overflow:visible}.memo-note:nth-child(2){transform:rotate(1.15deg)}.memo-note:nth-child(3){transform:rotate(-.9deg)}
+.memo-note::before{content:"";position:absolute;z-index:2;top:-8px;left:50%;width:15px;height:15px;transform:translateX(-50%);border-radius:50%;background:#e7a829;border:1px solid rgba(82,58,34,.16);box-shadow:0 2px 3px rgba(48,35,24,.24),inset 2px 2px 2px rgba(255,255,255,.55)}
+.memo-note:nth-child(2)::before{background:#739b62}.memo-note:nth-child(3)::before{background:#e66f64}.memo-note::after{content:"";position:absolute;top:5px;left:50%;width:1px;height:8px;background:#8a8179;transform:translateX(-50%) rotate(7deg)}
+.memo-note.yellow{background:#fff1a9}.memo-note.green{background:#e0edce}.memo-note.pink{background:#f8d9d8}.memo-note.purple{background:#e8e0f4}.memo-note p{margin:0;flex:1;overflow:hidden;font:500 10px/1.55 "Gmarket Sans",sans-serif;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}.memo-note small{margin-top:6px;font:400 8px "Noto Sans KR",sans-serif;color:#635b54}.memo-note button{position:absolute;top:3px;right:4px;width:18px;height:18px;border:0;background:transparent;color:#8d6b62;cursor:pointer}.memo-note.demo button{display:none}
+.quick-memo-form{height:34px;display:flex;border:1px solid #ded5ca;border-radius:10px;overflow:hidden;background:#fff}.quick-memo-form input{min-width:0;flex:1;padding:0 12px;border:0;outline:0;background:transparent;font:400 10px "Noto Sans KR",sans-serif}.quick-memo-form button{width:72px;border:0;background:var(--sage);color:#fff;font:500 10px "Gmarket Sans",sans-serif;cursor:pointer}
+
+/* COMING SOON */
+.coming-inner{flex:1;display:grid;place-items:center;align-content:center;gap:7px;border:1px dashed #d7cbbb;border-radius:16px;text-align:center}.coming-inner img{width:78px;max-height:68px;object-fit:contain}.coming-inner strong{font:500 15px/1.5 "Gmarket Sans",sans-serif;color:#64865b}.coming-inner span{color:#719268;letter-spacing:7px;font-size:12px}
+
+.home-footer{width:min(var(--page-width),calc(100% - var(--side)*2));height:30px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;color:#706960;font:400 9px "Noto Sans KR",sans-serif}
+
+/* DARK */
+.dark-mode{--paper:#252821;--card:#30342c;--ink:#f1ede5;--muted:#beb8ae;--line:#4e5348;background:#252821;color:var(--ink)}
+.dark-mode .home-header,.dark-mode .notice-board,.dark-mode .diary-card{background:rgba(47,51,44,.96);border-color:var(--line)}.dark-mode .theme-button,.dark-mode .mini-link,.dark-mode .card-button,.dark-mode #notice-toggle{background:#3b3f36;border-color:#565b50;color:#f0ece4}.dark-mode .header-icon-button img,.dark-mode .card-heading img{filter:invert(1)}.dark-mode .reward-row,.dark-mode .quick-memo-form{background:#3a3d37;border-color:#51554c}.dark-mode .dday-panel{background:#3b382f;border-color:#514c42}.dark-mode .anime-preview a{border-color:#4e5249}.dark-mode .coming-inner{border-color:#5a5d55}
+
+/* REAL BROWSER VIEWPORT: keep design large, trim spacing before font sizes */
+@media(min-width:1201px) and (max-height:930px){
+  body.dashboard-home{--card-h:278px}
+  .home-header{height:104px}.home-brand{height:98px}.home-brand img{width:226px;height:94px}
+  .notice-board{height:52px;margin-top:12px}.dashboard-grid{height:576px;margin:12px auto 8px;grid-template-rows:repeat(2,var(--card-h));gap:20px 22px}.diary-card{padding:16px 18px}.card-heading{margin-bottom:9px}.reward-row{height:49px}.anime-preview a{height:42px}.anime-preview img{width:36px;height:36px}.home-footer{height:28px;padding:0}
+}
+@media(max-width:1200px){.header-inner{grid-template-columns:250px 1fr 250px}.dashboard-grid{height:auto;grid-template-columns:repeat(2,1fr);grid-template-rows:none}.diary-card{height:auto;min-height:278px}.home-footer{margin-top:15px}}
+@media(max-width:760px){body.dashboard-home{--side:12px}.home-header{height:auto}.header-inner{padding:10px 0;grid-template-columns:1fr auto;gap:8px}.home-brand{width:210px;height:80px}.home-brand img{width:210px}.header-center{grid-column:1/-1;grid-row:2}.header-actions{gap:5px}.header-icon-button{display:none}.notice-board{height:auto;min-height:56px;grid-template-columns:1fr auto}.notice-list{grid-column:1/-1;grid-row:2}.dashboard-grid{grid-template-columns:1fr}.home-footer{gap:8px;flex-wrap:wrap;height:auto;min-height:32px}}
+
+/* ===== v4 final visual polish: header scale + dark-mode legibility ===== */
+@media (min-width:1201px){
+  body.dashboard-home{--page-width:1460px;--side:48px}
+  .home-header{height:112px}
+  .header-inner{
+    grid-template-columns:340px minmax(0,1fr) 340px;
+    width:min(var(--page-width),calc(100% - var(--side)*2));
+  }
+  .home-brand{width:330px;height:110px;overflow:visible}
+  .home-brand img{width:310px;height:108px;object-fit:contain;object-position:left center}
+  .header-center{transform:none}
+  .date-time-widget{gap:13px}
+  .date-time-widget .date-part,.date-time-widget .time-part{font-size:18px;font-weight:600}
+  .header-center p{margin-top:8px;font-size:12px}
+  .header-actions{gap:10px}
+}
+
+/* dark mode: keep pastel cards readable instead of washing text out */
+.dark-mode .memo-note,
+.dark-mode .game-slot{color:#2f2b27}
+.dark-mode .memo-note p,
+.dark-mode .game-slot span{color:#2f2b27}
+.dark-mode .memo-note small,
+.dark-mode .game-slot small{color:#6f665d}
+.dark-mode .game-slot img{filter:none}
+.dark-mode .memo-note.yellow{background:#f6e79a}
+.dark-mode .memo-note.green{background:#d4e5c0}
+.dark-mode .memo-note.pink{background:#efc8c8}
+.dark-mode .memo-note.purple{background:#ddd3ee}
+.dark-mode .coming-inner strong{color:#9bc18b}
+.dark-mode .coming-inner span{color:#86a87a}
+.dark-mode .dday-panel strong,
+.dark-mode .dday-panel span,
+.dark-mode .dday-panel time{color:#f3eee6}
+.dark-mode .dday-panel p{color:#bdb6aa}
+.dark-mode .section-kicker,
+.dark-mode .anime-preview small,
+.dark-mode .reward-row small{color:#b9b2a8}
+.dark-mode .header-center p{color:#c7c0b5}
+.dark-mode .date-time-widget{color:#edf0f6}
+
+/* make the stationery details read as one system */
+.card-pin{top:-11px;width:18px;height:18px}
+.card-pin::before{top:14px}
+.card-pin::after{top:20px;height:10px}
+.masking-tape{width:66px;height:24px;right:16px;top:-10px;opacity:.76}
+
+/* v5: logo asset transparent-margin crop + final header sizing */
+@media (min-width:1201px){
+  .home-brand{width:280px;height:104px;overflow:visible}
+  .home-brand img{width:245px;height:auto;max-height:100px;object-fit:contain;object-position:left center}
+}
+
+/* ===== v6: dark-mode mini calendar legibility ===== */
+.dark-mode .mini-month button,
+.dark-mode .mini-month strong{
+  color:#f2eee7;
+}
+.dark-mode .mini-weekdays{
+  color:#c9c2b7;
+}
+.dark-mode .mini-weekdays span:first-child{
+  color:#ff8d86;
+}
+.dark-mode .mini-calendar a{
+  color:#ece7df;
+}
+.dark-mode .mini-calendar a.outside{
+  color:#77786f;
+}
+.dark-mode .mini-calendar a.today{
+  background:#8fa882;
+  color:#ffffff;
+  box-shadow:0 2px 7px rgba(0,0,0,.28);
+}
+.dark-mode .mini-calendar a.has-event::after{
+  background:#ff8a72;
+}

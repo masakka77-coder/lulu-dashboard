@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>루루 메모보드</title><link rel="stylesheet" href="css/feature-pages.css"></head>
+<body><main class="feature-page memo-page">
+<header class="feature-header"><a href="index.html">← 대시보드</a><div><p>생각을 잠깐 붙여두는 곳</p><h1>메모 / 포스트잇</h1><span>중요한 메모는 핀으로 위에 고정할 수 있어요.</span></div><img src="assets/lulu_cat_png_set/cat_peek_wink.png" alt="살짝 엿보는 루루 고양이"></header>
+<section class="memo-compose"><textarea id="memo-text" maxlength="500" rows="3" placeholder="잊기 전에 적어두기…"></textarea><div class="color-picker" aria-label="포스트잇 색상"><label><input type="radio" name="memo-color" value="yellow" checked><span class="yellow"></span></label><label><input type="radio" name="memo-color" value="green"><span class="green"></span></label><label><input type="radio" name="memo-color" value="pink"><span class="pink"></span></label><label><input type="radio" name="memo-color" value="purple"><span class="purple"></span></label></div><button id="add-memo" type="button">메모 붙이기</button></section>
+<div class="memo-toolbar"><span id="memo-count">0개의 메모</span><small>고정 메모가 먼저 보여요.</small></div><section id="memo-board" class="memo-board"></section>
+</main><script src="js/memo.js"></script></body></html>

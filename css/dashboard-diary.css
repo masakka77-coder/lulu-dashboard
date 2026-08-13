@@ -194,14 +194,4 @@ body.dashboard-home::after{right:12px;top:250px;transform:rotate(84deg)}
   background:#ff8a72;
 }
 
-/* ===== v7: desktop viewport lock — never create a page scrollbar ===== */
-@media (min-width:1201px){
-  html{height:100%;overflow:hidden}
-  body.dashboard-home{
-    height:100vh;
-    height:100dvh;
-    min-height:0;
-    overflow-x:hidden;
-    overflow-y:hidden;
-  }
-}
+.work-entry{text-decoration:none;color:inherit;cursor:pointer}

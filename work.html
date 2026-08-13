@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>근무·수익 관리 | 루루 대시보드</title>
+  <link rel="stylesheet" href="css/work.css">
+</head>
+<body class="work-page">
+  <header class="work-header">
+    <a class="work-brand" href="index.html"><img src="assets/lulu-logo.png" alt="루루 대시보드"></a>
+    <div class="work-title-wrap">
+      <h1>근무·수익 관리</h1>
+      <p>출근 일정과 이번 달 실입금액을 한눈에 확인해요.</p>
+    </div>
+    <div class="work-actions">
+      <button id="theme-button" type="button">☾ 다크모드</button>
+      <a href="index.html">← 대시보드</a>
+    </div>
+  </header>
+
+  <main class="work-shell">
+    <section class="top-grid">
+      <article class="work-card calendar-card">
+        <div class="card-head">
+          <h2>이번 달 근무</h2>
+          <div class="month-nav">
+            <button id="prev-month" type="button">‹</button>
+            <strong id="month-title"></strong>
+            <button id="next-month" type="button">›</button>
+          </div>
+        </div>
+        <div class="weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div id="work-calendar" class="work-calendar"></div>
+        <div class="legend"><span><i class="coupang"></i>쿠팡</span><span><i class="kurly"></i>컬리</span><span><i class="other"></i>기타</span></div>
+      </article>
+
+      <article class="work-card summary-card">
+        <div class="card-head"><h2>이번 달 근무 요약</h2><span id="total-days" class="pill">0회</span></div>
+        <div class="company-counts">
+          <div class="count-box coupang-box"><span>쿠팡</span><strong id="coupang-days">0회</strong></div>
+          <div class="count-box kurly-box"><span>컬리</span><strong id="kurly-days">0회</strong></div>
+        </div>
+        <div class="money-summary">
+          <span>이번 달 총 실입금액 <strong id="net-total">0원</strong></span>
+        </div>
+      </article>
+
+      <article class="work-card ratio-card">
+        <div class="card-head"><h2>회사별 실입금액</h2><span>실입금액 기준</span></div>
+        <div id="ratio-list" class="ratio-list"></div>
+      </article>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="work-card form-card">
+        <div class="card-head"><h2 id="form-title">근무 일정 추가</h2><button id="reset-form" class="text-button" type="button">초기화</button></div>
+        <form id="work-form">
+          <input id="record-id" type="hidden">
+          <label>근무일<input id="work-date" type="date" required></label>
+          <div class="two-col">
+            <label>회사<select id="company"><option value="coupang">쿠팡</option><option value="kurly">컬리</option><option value="other">기타</option></select></label>
+            <label>근무조<select id="shift"><option value="주간">주간</option><option value="야간">야간</option><option value="단기/특근">단기/특근</option></select></label>
+          </div>
+          <label>실입금액<input id="actual-pay" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 127555" required></label>
+          <label>메모<textarea id="work-memo" rows="2" maxlength="100" placeholder="센터, 인센 등 간단 메모"></textarea></label>
+          <div class="form-buttons"><button id="delete-record" class="danger" type="button" hidden>삭제</button><button class="primary" type="submit">저장</button></div>
+        </form>
+      </article>
+
+      <article class="work-card list-card">
+        <div class="card-head"><h2>이번 달 일정 목록</h2><span id="list-count" class="pill">0건</span></div>
+        <div class="table-head"><span>날짜</span><span>회사</span><span>근무조</span><span>실입금액</span></div>
+        <div id="record-list" class="record-list"></div>
+        <p class="list-tip">일정을 클릭하면 왼쪽에서 수정할 수 있어요.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="js/work.js"></script>
+</body>
+</html>

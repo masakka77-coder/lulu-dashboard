@@ -1,0 +1,145 @@
+@font-face{font-family:"Gmarket Sans";font-style:normal;font-weight:500;font-display:swap;src:url("../assets/fonts/gmarket-sans-medium.woff") format("woff")}
+@font-face{font-family:"Noto Sans KR";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/noto-sans-kr-korean-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans KR";font-style:normal;font-weight:600;font-display:swap;src:url("../assets/fonts/noto-sans-kr-korean-600-normal.woff2") format("woff2")}
+:root{--paper:#fffaf3;--card:#fffefb;--ink:#39342f;--muted:#8b8279;--line:#eadfd2;--sage:#7f9b70;--sage-dark:#55784d;--orange:#ff8a34;--purple:#8460bd;--other:#91a0af;--shadow:0 7px 18px rgba(87,66,46,.07)}
+*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;background:radial-gradient(circle at 8% 25%,rgba(230,188,183,.15) 0 1.4px,transparent 2px) 0 0/38px 38px,var(--paper);color:var(--ink);font-family:"Gmarket Sans","Noto Sans KR",sans-serif}.work-header{height:110px;border-bottom:1px solid var(--line);background:rgba(255,253,248,.96);display:grid;grid-template-columns:280px 1fr 280px;align-items:center;padding:0 max(48px,calc((100vw - 1460px)/2))}.work-brand img{width:235px;display:block}.work-title-wrap{text-align:center}.work-title-wrap h1{margin:0;font-size:24px}.work-title-wrap p{margin:8px 0 0;font:400 12px "Noto Sans KR";color:var(--muted)}.work-actions{justify-self:end;display:flex;align-items:center;gap:10px}.work-actions button,.work-actions a{height:40px;padding:0 16px;border:1px solid #eadac6;border-radius:999px;background:#fffaf0;color:var(--ink);font:500 12px "Gmarket Sans";display:flex;align-items:center;text-decoration:none;cursor:pointer}.work-shell{width:min(1460px,calc(100% - 96px));margin:18px auto 28px}.top-grid{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:22px}.bottom-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;margin-top:20px}.work-card{background:rgba(255,254,251,.96);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px 20px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.card-head h2{margin:0;font-size:17px}.card-head>span{font:400 10px "Noto Sans KR";color:var(--muted)}.pill{padding:5px 10px;border-radius:999px;background:#eef4e9;color:var(--sage-dark)!important;font-weight:600!important}.month-nav{display:flex;align-items:center;gap:12px}.month-nav button{width:31px;height:31px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}.month-nav strong{min-width:88px;text-align:center;font-size:13px}.weekdays,.work-calendar{display:grid;grid-template-columns:repeat(7,1fr)}.weekdays span{text-align:center;font:600 9px "Noto Sans KR";color:#7e756c;padding-bottom:7px}.weekdays span:first-child{color:#df675a}.work-calendar{border-top:1px solid var(--line);border-left:1px solid var(--line)}.day{position:relative;height:45px;padding:5px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.55);text-align:left;cursor:pointer}.day.outside{opacity:.38}.day-number{font:500 9px "Gmarket Sans"}.day.today .day-number{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sage);color:#fff}.day-markers{position:absolute;left:5px;right:5px;bottom:4px;display:flex;gap:3px;overflow:hidden}.day-marker{height:6px;flex:1;border-radius:999px}.day-marker.coupang{background:var(--orange)}.day-marker.kurly{background:var(--purple)}.day-marker.other{background:var(--other)}.legend{display:flex;gap:15px;margin-top:10px;font:400 9px "Noto Sans KR";color:var(--muted)}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:8px;height:8px;border-radius:50%}.legend .coupang{background:var(--orange)}.legend .kurly{background:var(--purple)}.legend .other{background:var(--other)}.company-counts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.count-box{height:84px;border-radius:16px;padding:15px;display:flex;align-items:center;justify-content:space-between}.count-box span{font-size:13px}.count-box strong{font-size:22px}.coupang-box{background:#fff0e2;color:#b85c19}.kurly-box{background:#f1e9fb;color:#6c48a1}.money-summary{margin-top:14px;padding:15px;border-radius:16px;background:linear-gradient(135deg,#f7faf4,#edf5e8);display:grid;gap:10px}.money-summary span{display:flex;justify-content:space-between;font:400 11px "Noto Sans KR"}.money-summary strong{font:600 15px "Gmarket Sans"}.money-summary span:last-child strong{color:var(--sage-dark);font-size:20px}.ratio-list{display:grid;gap:18px;padding-top:4px}.ratio-item{display:grid;gap:7px}.ratio-label{display:flex;justify-content:space-between;font:500 11px "Gmarket Sans"}.ratio-label small{font:400 10px "Noto Sans KR";color:var(--muted)}.ratio-track{height:15px;border-radius:999px;background:#eef0ed;overflow:hidden}.ratio-fill{height:100%;border-radius:999px;min-width:0}.ratio-fill.coupang{background:linear-gradient(90deg,#ffb366,var(--orange))}.ratio-fill.kurly{background:linear-gradient(90deg,#b9a0dd,var(--purple))}.ratio-fill.other{background:linear-gradient(90deg,#cbd4dc,var(--other))}.form-card label{display:grid;gap:6px;margin-bottom:11px;font:600 10px "Noto Sans KR"}.form-card input,.form-card select,.form-card textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 11px;color:var(--ink);font:400 11px "Noto Sans KR";outline:none}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tax-row{display:flex!important;align-items:center;gap:7px!important}.tax-row input{width:auto}.form-buttons{display:flex;gap:8px;justify-content:flex-end}.form-buttons button{height:38px;min-width:92px;border-radius:10px;border:1px solid var(--line);font:500 11px "Gmarket Sans";cursor:pointer}.primary{background:var(--sage);color:#fff;border-color:var(--sage)!important}.danger{background:#fff2f0;color:#cf5d52}.text-button{border:0;background:transparent;color:var(--muted);cursor:pointer}.table-head,.record-row{display:grid;grid-template-columns:90px 90px 90px 1fr;gap:8px;align-items:center}.table-head{padding:0 12px 8px;border-bottom:1px solid var(--line);font:600 9px "Noto Sans KR";color:var(--muted)}.record-list{max-height:330px;overflow:auto}.record-row{width:100%;padding:11px 12px;border:0;border-bottom:1px solid #efe7dd;background:transparent;text-align:left;color:var(--ink);cursor:pointer}.record-row:hover{background:#fffaf2}.record-row span{font:400 10px "Noto Sans KR"}.company-badge{width:max-content;padding:4px 8px;border-radius:999px;font-weight:600!important}.company-badge.coupang{background:#fff0e2;color:#c3641d}.company-badge.kurly{background:#f0e8fa;color:#704aa8}.company-badge.other{background:#eef1f4;color:#687987}.empty-list{padding:62px 0;text-align:center;font:400 11px "Noto Sans KR";color:var(--muted)}.list-tip{margin:10px 0 0;text-align:center;font:400 9px "Noto Sans KR";color:var(--muted)}
+.dark-mode{--paper:#252821;--card:#30342c;--ink:#f1ede5;--muted:#bdb6ac;--line:#4e5348;background:#252821}.dark-mode .work-header,.dark-mode .work-card{background:rgba(47,51,44,.97)}.dark-mode .work-actions button,.dark-mode .work-actions a,.dark-mode .month-nav button,.dark-mode .form-card input,.dark-mode .form-card select,.dark-mode .form-card textarea{background:#3a3d37;border-color:#51554c;color:var(--ink)}.dark-mode .day{background:#30342c;color:#eee8de}.dark-mode .money-summary{background:#394237}.dark-mode .ratio-track{background:#454a41}.dark-mode .record-row{color:var(--ink);border-color:#484d45}.dark-mode .record-row:hover{background:#393d36}.dark-mode .table-head{border-color:#4c5148}
+@media(max-width:1050px){.work-header{grid-template-columns:220px 1fr auto;padding:0 24px}.work-brand img{width:190px}.work-shell{width:calc(100% - 40px)}.top-grid{grid-template-columns:1fr}.bottom-grid{grid-template-columns:1fr}}
+
+/* ===== Desktop one-screen fit (1920x1080 / browser 100%) ===== */
+@media (min-width:1051px){
+  html,body{height:100%;}
+  body.work-page{height:100vh;min-height:0;overflow:hidden;}
+  .work-header{
+    height:86px;
+    grid-template-columns:250px 1fr 250px;
+    padding:0 max(48px,calc((100vw - 1460px)/2));
+  }
+  .work-brand img{width:205px;max-height:78px;object-fit:contain;}
+  .work-title-wrap h1{font-size:22px;line-height:1.1;}
+  .work-title-wrap p{margin-top:5px;font-size:11px;line-height:1.2;}
+  .work-actions button,.work-actions a{height:36px;padding:0 14px;font-size:11px;}
+
+  .work-shell{
+    width:min(1460px,calc(100% - 96px));
+    height:calc(100vh - 86px);
+    margin:0 auto;
+    padding:10px 0 10px;
+    display:grid;
+    grid-template-rows:minmax(0,1fr) minmax(0,.86fr);
+    row-gap:14px;
+  }
+  .top-grid,.bottom-grid{min-height:0;}
+  .top-grid{gap:18px;}
+  .bottom-grid{gap:18px;margin-top:0;}
+  .work-card{min-height:0;padding:14px 16px;border-radius:18px;overflow:hidden;}
+  .card-head{margin-bottom:9px;}
+  .card-head h2{font-size:16px;line-height:1.2;}
+  .pill{padding:4px 9px;}
+
+  .month-nav{gap:9px;}
+  .month-nav button{width:28px;height:28px;}
+  .month-nav strong{font-size:12px;}
+  .weekdays span{padding-bottom:5px;font-size:8.5px;}
+  .day{height:36px;padding:4px;}
+  .day-number{font-size:8.5px;}
+  .day.today .day-number{width:18px;height:18px;}
+  .day-markers{left:4px;right:4px;bottom:3px;}
+  .day-marker{height:5px;}
+  .legend{margin-top:7px;font-size:8.5px;}
+
+  .company-counts{gap:10px;}
+  .count-box{height:66px;padding:12px 13px;border-radius:14px;}
+  .count-box span{font-size:12px;}
+  .count-box strong{font-size:19px;}
+  .money-summary{margin-top:10px;padding:12px 13px;gap:7px;border-radius:14px;}
+  .money-summary span{font-size:10px;}
+  .money-summary strong{font-size:14px;}
+  .money-summary span:last-child strong{font-size:18px;}
+  .ratio-list{gap:13px;padding-top:1px;}
+  .ratio-item{gap:5px;}
+  .ratio-label{font-size:10px;}
+  .ratio-label small{font-size:9px;}
+  .ratio-track{height:12px;}
+
+  .form-card label{gap:4px;margin-bottom:7px;font-size:9px;}
+  .form-card input,.form-card select,.form-card textarea{padding:7px 9px;font-size:10px;border-radius:9px;}
+  .form-card textarea{height:48px;resize:none;}
+  .two-col{gap:8px;}
+  .tax-row{margin-bottom:7px!important;}
+  .net-preview{margin:-1px 0 7px;padding:8px 11px;font-size:10px;}
+  .net-preview strong{font-size:14px;}
+  .form-buttons button{height:32px;min-width:82px;font-size:10px;}
+
+  .table-head,.record-row{grid-template-columns:78px 78px 78px 1fr;}
+  .table-head{padding:0 10px 6px;font-size:8.5px;}
+  .record-list{max-height:220px;overflow:auto;}
+  .record-row{padding:8px 10px;}
+  .record-row span{font-size:9.5px;}
+  .company-badge{padding:3px 7px;}
+  .empty-list{padding:42px 0;font-size:10px;}
+  .list-tip{margin:7px 0 0;font-size:8.5px;}
+}
+
+/* ===== v3 readability pass: keep one-screen layout, enlarge text only ===== */
+@media (min-width:1051px){
+  .work-title-wrap h1{font-size:25px;}
+  .work-title-wrap p{font-size:12.5px;}
+  .work-actions button,.work-actions a{font-size:12.5px;}
+
+  .card-head h2{font-size:18px;}
+  .card-head>span{font-size:11.5px;}
+  .month-nav strong{font-size:14px;min-width:96px;}
+  .weekdays span{font-size:11px;}
+  .day-number{font-size:11.5px;}
+  .legend{font-size:10.5px;}
+
+  .count-box span{font-size:13.5px;}
+  .count-box strong{font-size:22px;}
+  .money-summary span{font-size:12px;}
+  .money-summary strong{font-size:16px;}
+  .money-summary span:last-child strong{font-size:20px;}
+
+  .ratio-label{font-size:12.5px;}
+  .ratio-label small{font-size:11px;}
+
+  .form-card label{font-size:11.5px;margin-bottom:6px;}
+  .form-card input,.form-card select,.form-card textarea{font-size:12.5px;padding:7px 9px;}
+  .tax-row{font-size:11.5px!important;}
+  .net-preview{font-size:12px;}
+  .net-preview strong{font-size:17px;}
+  .form-buttons button{font-size:12px;}
+
+  .table-head{font-size:10.5px;}
+  .record-row span{font-size:11.5px;}
+  .empty-list{font-size:12px;}
+  .list-tip{font-size:10.5px;}
+}
+
+/* ===== v4 final fit: preserve readable type, compact ONLY add-work form ===== */
+@media (min-width:1051px){
+  .bottom-grid .form-card{padding-top:12px;padding-bottom:10px;}
+  .bottom-grid .form-card .card-head{margin-bottom:6px;}
+  .bottom-grid .form-card label{gap:3px;margin-bottom:4px;}
+  .bottom-grid .form-card input,
+  .bottom-grid .form-card select{padding-top:6px;padding-bottom:6px;}
+  .bottom-grid .form-card textarea{height:38px;min-height:38px;padding-top:6px;padding-bottom:6px;}
+  .bottom-grid .form-card .two-col{gap:7px;}
+  .bottom-grid .form-card .tax-row{margin-bottom:4px!important;}
+  .bottom-grid .form-card .net-preview{margin:0 0 4px;padding:6px 10px;}
+  .bottom-grid .form-card .form-buttons{gap:6px;}
+  .bottom-grid .form-card .form-buttons button{height:29px;}
+}
+
+/* ===== v5 final viewport balance: reclaim unused top-card height only ===== */
+@media (min-width:1051px){
+  .work-shell{
+    /* Shift ~28px from the roomy summary row to the form/list row. */
+    grid-template-rows:minmax(0,.91fr) minmax(0,.95fr);
+  }
+}
+
+/* ===== v6 actual-pay input ===== */
+@media (min-width:1051px){
+  .bottom-grid .form-card label[for]{margin-bottom:4px;}
+}

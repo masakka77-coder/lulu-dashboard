@@ -1,145 +1,885 @@
+@import url("https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap");
 @font-face{font-family:"Gmarket Sans";font-style:normal;font-weight:500;font-display:swap;src:url("../assets/fonts/gmarket-sans-medium.woff") format("woff")}
 @font-face{font-family:"Noto Sans KR";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/noto-sans-kr-korean-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Noto Sans KR";font-style:normal;font-weight:600;font-display:swap;src:url("../assets/fonts/noto-sans-kr-korean-600-normal.woff2") format("woff2")}
-:root{--paper:#fffaf3;--card:#fffefb;--ink:#39342f;--muted:#8b8279;--line:#eadfd2;--sage:#7f9b70;--sage-dark:#55784d;--orange:#ff8a34;--purple:#8460bd;--other:#91a0af;--shadow:0 7px 18px rgba(87,66,46,.07)}
-*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;background:radial-gradient(circle at 8% 25%,rgba(230,188,183,.15) 0 1.4px,transparent 2px) 0 0/38px 38px,var(--paper);color:var(--ink);font-family:"Gmarket Sans","Noto Sans KR",sans-serif}.work-header{height:110px;border-bottom:1px solid var(--line);background:rgba(255,253,248,.96);display:grid;grid-template-columns:280px 1fr 280px;align-items:center;padding:0 max(48px,calc((100vw - 1460px)/2))}.work-brand img{width:235px;display:block}.work-title-wrap{text-align:center}.work-title-wrap h1{margin:0;font-size:24px}.work-title-wrap p{margin:8px 0 0;font:400 12px "Noto Sans KR";color:var(--muted)}.work-actions{justify-self:end;display:flex;align-items:center;gap:10px}.work-actions button,.work-actions a{height:40px;padding:0 16px;border:1px solid #eadac6;border-radius:999px;background:#fffaf0;color:var(--ink);font:500 12px "Gmarket Sans";display:flex;align-items:center;text-decoration:none;cursor:pointer}.work-shell{width:min(1460px,calc(100% - 96px));margin:18px auto 28px}.top-grid{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:22px}.bottom-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;margin-top:20px}.work-card{background:rgba(255,254,251,.96);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px 20px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.card-head h2{margin:0;font-size:17px}.card-head>span{font:400 10px "Noto Sans KR";color:var(--muted)}.pill{padding:5px 10px;border-radius:999px;background:#eef4e9;color:var(--sage-dark)!important;font-weight:600!important}.month-nav{display:flex;align-items:center;gap:12px}.month-nav button{width:31px;height:31px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}.month-nav strong{min-width:88px;text-align:center;font-size:13px}.weekdays,.work-calendar{display:grid;grid-template-columns:repeat(7,1fr)}.weekdays span{text-align:center;font:600 9px "Noto Sans KR";color:#7e756c;padding-bottom:7px}.weekdays span:first-child{color:#df675a}.work-calendar{border-top:1px solid var(--line);border-left:1px solid var(--line)}.day{position:relative;height:45px;padding:5px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.55);text-align:left;cursor:pointer}.day.outside{opacity:.38}.day-number{font:500 9px "Gmarket Sans"}.day.today .day-number{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sage);color:#fff}.day-markers{position:absolute;left:5px;right:5px;bottom:4px;display:flex;gap:3px;overflow:hidden}.day-marker{height:6px;flex:1;border-radius:999px}.day-marker.coupang{background:var(--orange)}.day-marker.kurly{background:var(--purple)}.day-marker.other{background:var(--other)}.legend{display:flex;gap:15px;margin-top:10px;font:400 9px "Noto Sans KR";color:var(--muted)}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:8px;height:8px;border-radius:50%}.legend .coupang{background:var(--orange)}.legend .kurly{background:var(--purple)}.legend .other{background:var(--other)}.company-counts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.count-box{height:84px;border-radius:16px;padding:15px;display:flex;align-items:center;justify-content:space-between}.count-box span{font-size:13px}.count-box strong{font-size:22px}.coupang-box{background:#fff0e2;color:#b85c19}.kurly-box{background:#f1e9fb;color:#6c48a1}.money-summary{margin-top:14px;padding:15px;border-radius:16px;background:linear-gradient(135deg,#f7faf4,#edf5e8);display:grid;gap:10px}.money-summary span{display:flex;justify-content:space-between;font:400 11px "Noto Sans KR"}.money-summary strong{font:600 15px "Gmarket Sans"}.money-summary span:last-child strong{color:var(--sage-dark);font-size:20px}.ratio-list{display:grid;gap:18px;padding-top:4px}.ratio-item{display:grid;gap:7px}.ratio-label{display:flex;justify-content:space-between;font:500 11px "Gmarket Sans"}.ratio-label small{font:400 10px "Noto Sans KR";color:var(--muted)}.ratio-track{height:15px;border-radius:999px;background:#eef0ed;overflow:hidden}.ratio-fill{height:100%;border-radius:999px;min-width:0}.ratio-fill.coupang{background:linear-gradient(90deg,#ffb366,var(--orange))}.ratio-fill.kurly{background:linear-gradient(90deg,#b9a0dd,var(--purple))}.ratio-fill.other{background:linear-gradient(90deg,#cbd4dc,var(--other))}.form-card label{display:grid;gap:6px;margin-bottom:11px;font:600 10px "Noto Sans KR"}.form-card input,.form-card select,.form-card textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 11px;color:var(--ink);font:400 11px "Noto Sans KR";outline:none}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tax-row{display:flex!important;align-items:center;gap:7px!important}.tax-row input{width:auto}.form-buttons{display:flex;gap:8px;justify-content:flex-end}.form-buttons button{height:38px;min-width:92px;border-radius:10px;border:1px solid var(--line);font:500 11px "Gmarket Sans";cursor:pointer}.primary{background:var(--sage);color:#fff;border-color:var(--sage)!important}.danger{background:#fff2f0;color:#cf5d52}.text-button{border:0;background:transparent;color:var(--muted);cursor:pointer}.table-head,.record-row{display:grid;grid-template-columns:90px 90px 90px 1fr;gap:8px;align-items:center}.table-head{padding:0 12px 8px;border-bottom:1px solid var(--line);font:600 9px "Noto Sans KR";color:var(--muted)}.record-list{max-height:330px;overflow:auto}.record-row{width:100%;padding:11px 12px;border:0;border-bottom:1px solid #efe7dd;background:transparent;text-align:left;color:var(--ink);cursor:pointer}.record-row:hover{background:#fffaf2}.record-row span{font:400 10px "Noto Sans KR"}.company-badge{width:max-content;padding:4px 8px;border-radius:999px;font-weight:600!important}.company-badge.coupang{background:#fff0e2;color:#c3641d}.company-badge.kurly{background:#f0e8fa;color:#704aa8}.company-badge.other{background:#eef1f4;color:#687987}.empty-list{padding:62px 0;text-align:center;font:400 11px "Noto Sans KR";color:var(--muted)}.list-tip{margin:10px 0 0;text-align:center;font:400 9px "Noto Sans KR";color:var(--muted)}
-.dark-mode{--paper:#252821;--card:#30342c;--ink:#f1ede5;--muted:#bdb6ac;--line:#4e5348;background:#252821}.dark-mode .work-header,.dark-mode .work-card{background:rgba(47,51,44,.97)}.dark-mode .work-actions button,.dark-mode .work-actions a,.dark-mode .month-nav button,.dark-mode .form-card input,.dark-mode .form-card select,.dark-mode .form-card textarea{background:#3a3d37;border-color:#51554c;color:var(--ink)}.dark-mode .day{background:#30342c;color:#eee8de}.dark-mode .money-summary{background:#394237}.dark-mode .ratio-track{background:#454a41}.dark-mode .record-row{color:var(--ink);border-color:#484d45}.dark-mode .record-row:hover{background:#393d36}.dark-mode .table-head{border-color:#4c5148}
-@media(max-width:1050px){.work-header{grid-template-columns:220px 1fr auto;padding:0 24px}.work-brand img{width:190px}.work-shell{width:calc(100% - 40px)}.top-grid{grid-template-columns:1fr}.bottom-grid{grid-template-columns:1fr}}
+:root{--paper:#fbf5e9;--paper2:#fffaf1;--card:#fffdf8;--ink:#3c332b;--muted:#8e8276;--line:#e7d9c7;--sage:#78956c;--sage-dark:#4f7047;--orange:#f39a43;--purple:#8c70bd;--other:#8ca1b1;--pink:#e9aaa7;--yellow:#eadb94;--shadow:0 10px 26px rgba(97,72,45,.09)}
+*{box-sizing:border-box}html,body{margin:0}button,input,select,textarea{font:inherit}button{color:inherit}
+body{min-height:100vh;color:var(--ink);font-family:"Gaegu","Gmarket Sans","Noto Sans KR",sans-serif;background:radial-gradient(circle at 11% 15%,rgba(216,166,145,.16) 0 1.2px,transparent 1.8px) 0 0/34px 34px,linear-gradient(180deg,#fffaf3 0%,var(--paper) 100%)}
+.work-header{height:112px;display:grid;grid-template-columns:300px 1fr 300px;align-items:center;border-bottom:1px solid rgba(216,196,171,.7);padding:0 max(56px,calc((100vw - 1500px)/2));background:rgba(255,252,246,.88);backdrop-filter:blur(8px)}
+.work-brand img{width:220px;display:block}.work-title-wrap{text-align:center}.eyebrow{display:block;font:600 12px "Noto Sans KR";color:var(--sage-dark);letter-spacing:.04em}.work-title-wrap h1{margin:2px 0 0;font-size:36px;line-height:1.05;letter-spacing:-.035em}.work-title-wrap p{margin:5px 0 0;font:400 12px "Noto Sans KR";color:var(--muted)}
+.work-actions{justify-self:end;display:flex;gap:10px}.work-actions button,.work-actions a,.soft-button{height:38px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:#fffaf0;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:500 12px "Gmarket Sans"}
+.work-shell{width:min(1500px,calc(100% - 112px));height:calc(100vh - 112px);margin:0 auto;padding:22px 0 24px;display:grid;grid-template-columns:minmax(0,1.78fr) minmax(340px,.82fr);gap:34px;overflow:hidden}
+.diary-main,.diary-side{min-height:0}.diary-main{display:grid;grid-template-rows:minmax(0,1.16fr) minmax(0,.84fr);gap:26px}.diary-side{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:22px;align-content:start}
+.paper-card{position:relative;background:rgba(255,253,248,.96);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px 22px;min-height:0}.paper-card::after{content:"";position:absolute;inset:7px;border:1px solid rgba(230,216,197,.28);border-radius:17px;pointer-events:none}
+.section-ribbon{position:relative;z-index:2;display:inline-block;margin:-6px 0 14px;padding:7px 20px 6px;background:#e6e6b9;color:#3f4e35;font-size:19px;font-weight:700;transform:rotate(-.7deg);clip-path:polygon(3% 8%,97% 0,95% 88%,5% 100%)}.section-ribbon.small{font-size:17px;margin-bottom:10px;padding:5px 15px}
+.calendar-card{display:flex;flex-direction:column;padding-bottom:16px}.calendar-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.month-nav{display:flex;align-items:center;gap:16px}.month-nav strong{font-size:25px;min-width:150px;text-align:center}.month-nav button{width:36px;height:36px;border:1px solid var(--line);border-radius:11px;background:#fff;cursor:pointer;font-size:22px}.weekdays,.work-calendar{display:grid;grid-template-columns:repeat(7,1fr)}.weekdays span{text-align:center;padding:4px 0 8px;font-size:16px;font-weight:700}.weekdays span:first-child{color:#cc554c}.weekdays span:last-child{color:#356e9e}.work-calendar{flex:1;border-top:1px solid var(--line);border-left:1px solid var(--line);min-height:0}.day{position:relative;min-height:0;padding:7px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.52);text-align:left;cursor:pointer}.day:hover{background:#fff9ed}.day.outside{opacity:.34}.day-number{font-size:16px;font-weight:700}.day.today .day-number{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sage);color:#fff}.day-markers{position:absolute;left:7px;right:7px;bottom:6px;display:flex;gap:4px}.day-marker{height:6px;flex:1;border-radius:999px}.day-marker.coupang{background:var(--orange)}.day-marker.kurly{background:var(--purple)}.day-marker.other{background:var(--other)}.legend{display:flex;gap:18px;margin-top:10px;font:400 11px "Noto Sans KR";color:var(--muted)}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:8px;height:8px;border-radius:50%}.legend .coupang{background:var(--orange)}.legend .kurly{background:var(--purple)}.legend .other{background:var(--other)}
+.list-card{display:flex;flex-direction:column}.list-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.list-heading p{margin:-4px 0 8px;font:400 11px "Noto Sans KR";color:var(--muted)}.list-actions{display:flex;gap:9px;align-items:center}.pill{padding:5px 10px;border-radius:999px;background:#edf4e9;color:var(--sage-dark);font:600 11px "Noto Sans KR"}.primary{border:1px solid #6d8b62;background:var(--sage);color:#fff;border-radius:11px;cursor:pointer;font:500 12px "Gmarket Sans"}.primary.compact{height:36px;padding:0 15px}.table-head,.record-row{display:grid;grid-template-columns:78px 76px 85px 120px minmax(160px,1fr) 64px;gap:8px;align-items:center}.table-head{padding:7px 12px;border-bottom:1px solid var(--line);font:600 10px "Noto Sans KR";color:var(--muted)}.record-list{min-height:0;overflow:auto}.record-row{width:100%;padding:9px 12px;border:0;border-bottom:1px dashed #eadfce;background:transparent;text-align:left;color:var(--ink);cursor:pointer}.record-row:hover{background:#fff9ee}.record-row span{font:400 11px "Noto Sans KR"}.company-badge{width:max-content;padding:3px 8px;border-radius:999px;font-weight:600!important}.company-badge.coupang{background:#fff0e0;color:#bd651f}.company-badge.kurly{background:#f1e8fa;color:#6b4d9a}.company-badge.other{background:#eef2f4;color:#687d8a}.memo-preview{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#665b50}.row-manage{display:flex;gap:8px;color:#8d7560;font-size:16px}.empty-list{padding:42px 0;text-align:center;font:400 12px "Noto Sans KR";color:var(--muted)}
+.goal-card{padding-top:24px}.tape{position:absolute;top:-9px;left:28px;width:82px;height:25px;opacity:.8;transform:rotate(-6deg);clip-path:polygon(0 14%,8% 0,20% 15%,31% 3%,42% 18%,54% 5%,68% 16%,80% 4%,100% 18%,95% 88%,3% 100%)}.tape-sage{background:#d8d8a1}.tape-pink{background:#eab2b2}.goal-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.goal-title-row h2{margin:2px 0 0;font-size:20px}.goal-title-row img{width:74px;height:74px;object-fit:contain;margin-top:-10px}.goal-amount{display:block;margin-top:6px;font-size:34px;letter-spacing:-.03em}.goal-status{margin-top:13px;padding:11px 12px;border-radius:12px;background:#faf2e4;border:1px dashed #dfcdb2;font:400 11px "Noto Sans KR";line-height:1.55;color:#6d6257}.goal-status strong{color:var(--sage-dark)}
+.month-summary-card{padding-bottom:17px}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:2px}.summary-grid>div{text-align:center;padding:10px 5px;border-right:1px solid var(--line)}.summary-grid>div:last-child{border-right:0}.summary-grid span{display:block;font:400 10px "Noto Sans KR";color:var(--muted)}.summary-grid strong{display:block;margin-top:4px;font-size:19px;color:var(--sage-dark)}
+.ratio-card{overflow:hidden}.side-note{margin:-3px 0 12px;font:400 10px "Noto Sans KR";color:var(--muted)}.ratio-list{display:grid;gap:16px}.ratio-item{display:grid;gap:7px}.ratio-label{display:flex;justify-content:space-between;font-size:15px}.ratio-label small{font:400 10px "Noto Sans KR";color:var(--muted)}.ratio-track{height:13px;border-radius:999px;background:#eceeea;overflow:hidden}.ratio-fill{height:100%;border-radius:999px}.ratio-fill.coupang{background:linear-gradient(90deg,#f7b46e,var(--orange))}.ratio-fill.kurly{background:linear-gradient(90deg,#b9a5d5,var(--purple))}.ratio-fill.other{background:linear-gradient(90deg,#c3d0d9,var(--other))}
+.memo-note-card{min-height:92px;padding-top:18px;background:linear-gradient(180deg,#fffdf7,#fff9ec)}.memo-note-card h2{margin:0 0 7px;font-size:19px}.memo-note-card p{margin:0;font:400 11px "Noto Sans KR";color:#786b5d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal[hidden]{display:none}.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center}.modal-backdrop{position:absolute;inset:0;background:rgba(55,46,37,.32);backdrop-filter:blur(3px)}.modal-panel{position:relative;width:min(520px,calc(100% - 40px));padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:0 24px 60px rgba(47,34,22,.22)}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}.modal-head h2{margin:2px 0 0;font-size:28px}.icon-button{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;font-size:22px}.modal-panel label{display:grid;gap:6px;margin-bottom:12px;font:600 11px "Noto Sans KR"}.modal-panel label small{font-weight:400;color:var(--muted)}.modal-panel input,.modal-panel select,.modal-panel textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:400 12px "Noto Sans KR";outline:none}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-buttons{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}.form-buttons button{height:38px;min-width:88px;padding:0 14px}.danger{border:1px solid #e9c7c1;background:#fff2ef;color:#bd5d50;border-radius:10px;cursor:pointer}.modal-open{overflow:hidden}
+.dark-mode{--paper:#252821;--paper2:#2a2d26;--card:#30342c;--ink:#f1ede5;--muted:#bbb2a6;--line:#4e5348;background:#252821}.dark-mode .work-header,.dark-mode .paper-card,.dark-mode .modal-panel{background:rgba(47,51,44,.98)}.dark-mode .work-actions button,.dark-mode .work-actions a,.dark-mode .soft-button,.dark-mode .month-nav button,.dark-mode .modal-panel input,.dark-mode .modal-panel select,.dark-mode .modal-panel textarea,.dark-mode .icon-button{background:#3a3e36;border-color:#51564b;color:var(--ink)}.dark-mode .day{background:#30342c}.dark-mode .day:hover,.dark-mode .record-row:hover{background:#383d34}.dark-mode .record-row{color:var(--ink);border-color:#4b5047}.dark-mode .goal-status,.dark-mode .memo-note-card{background:#37382f}.dark-mode .ratio-track{background:#454a41}.dark-mode .section-ribbon{background:#777954;color:#f2f0dc}.dark-mode .paper-card::after{border-color:rgba(103,108,96,.3)}
+@media(max-width:1100px){.work-header{grid-template-columns:200px 1fr auto;padding:0 22px}.work-brand img{width:175px}.work-shell{width:calc(100% - 36px);height:auto;overflow:visible;grid-template-columns:1fr;padding-bottom:40px}.diary-main{grid-template-rows:auto auto}.diary-side{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.goal-card,.ratio-card{min-height:220px}.memo-note-card{min-height:110px}}
+@media(max-width:700px){.work-header{height:auto;min-height:108px;grid-template-columns:1fr;gap:8px;padding:12px 18px}.work-brand{display:none}.work-actions{justify-self:center}.work-title-wrap h1{font-size:30px}.work-shell{width:calc(100% - 24px);grid-template-columns:1fr;gap:18px;padding-top:16px}.diary-side{grid-template-columns:1fr}.table-head{display:none}.record-row{grid-template-columns:60px 66px 70px 92px 1fr}.record-row .row-manage{display:none}.day-number{font-size:13px}.weekdays span{font-size:13px}}
 
-/* ===== Desktop one-screen fit (1920x1080 / browser 100%) ===== */
-@media (min-width:1051px){
-  html,body{height:100%;}
-  body.work-page{height:100vh;min-height:0;overflow:hidden;}
-  .work-header{
-    height:86px;
-    grid-template-columns:250px 1fr 250px;
-    padding:0 max(48px,calc((100vw - 1460px)/2));
-  }
-  .work-brand img{width:205px;max-height:78px;object-fit:contain;}
-  .work-title-wrap h1{font-size:22px;line-height:1.1;}
-  .work-title-wrap p{margin-top:5px;font-size:11px;line-height:1.2;}
-  .work-actions button,.work-actions a{height:36px;padding:0 14px;font-size:11px;}
+/* v8 readability pass: keep the diary layout, increase legibility only */
+:root{--ink:#342b24;--muted:#74695f;--line:#deceb9}
 
-  .work-shell{
-    width:min(1460px,calc(100% - 96px));
-    height:calc(100vh - 86px);
-    margin:0 auto;
-    padding:10px 0 10px;
-    display:grid;
-    grid-template-rows:minmax(0,1fr) minmax(0,.86fr);
-    row-gap:14px;
-  }
-  .top-grid,.bottom-grid{min-height:0;}
-  .top-grid{gap:18px;}
-  .bottom-grid{gap:18px;margin-top:0;}
-  .work-card{min-height:0;padding:14px 16px;border-radius:18px;overflow:hidden;}
-  .card-head{margin-bottom:9px;}
-  .card-head h2{font-size:16px;line-height:1.2;}
-  .pill{padding:4px 9px;}
+/* calendar: clearer hierarchy without increasing the card footprint */
+.calendar-toolbar{margin-bottom:8px}
+.month-nav strong{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.weekdays span{font-size:17px;font-weight:700;padding:3px 0 7px}
+.work-calendar{border-color:#dccbb5}
+.day{padding:6px 8px;border-color:#dccbb5;background:rgba(255,255,255,.60)}
+.day-number{font-size:17px;font-weight:700;line-height:1.1;color:#2f2924}
+.day.outside{opacity:.55}
+.day.outside .day-number{color:#93877b}
+.day.today .day-number{width:30px;height:30px;font-size:16px}
+.day-markers{left:8px;right:8px;bottom:6px;gap:5px}
+.day-marker{height:7px}
+.legend{font-size:12px;color:#6f645a;margin-top:9px}
 
-  .month-nav{gap:9px;}
-  .month-nav button{width:28px;height:28px;}
-  .month-nav strong{font-size:12px;}
-  .weekdays span{padding-bottom:5px;font-size:8.5px;}
-  .day{height:36px;padding:4px;}
-  .day-number{font-size:8.5px;}
-  .day.today .day-number{width:18px;height:18px;}
-  .day-markers{left:4px;right:4px;bottom:3px;}
-  .day-marker{height:5px;}
-  .legend{margin-top:7px;font-size:8.5px;}
+/* schedule list: readable at a glance; list itself may scroll internally */
+.list-heading p{font-size:12px;line-height:1.45;color:#75695e;margin-top:-2px}
+.table-head,.record-row{grid-template-columns:82px 80px 92px 128px minmax(180px,1fr) 68px;gap:10px}
+.table-head{padding:9px 12px;font-size:12px;color:#695e54;font-weight:600}
+.record-row{padding:11px 12px}
+.record-row span{font-size:13px;line-height:1.35;color:#3f372f}
+.company-badge{padding:4px 9px;font-size:12px!important}
+.memo-preview{font-size:13px!important;color:#4e443b!important;font-weight:500!important}
+.row-manage{font-size:17px;color:#735f4e}
+.pill{font-size:12px}
+.primary.compact{font-size:13px}
+.empty-list{font-size:13px;color:#75695f;line-height:1.7}
 
-  .company-counts{gap:10px;}
-  .count-box{height:66px;padding:12px 13px;border-radius:14px;}
-  .count-box span{font-size:12px;}
-  .count-box strong{font-size:19px;}
-  .money-summary{margin-top:10px;padding:12px 13px;gap:7px;border-radius:14px;}
-  .money-summary span{font-size:10px;}
-  .money-summary strong{font-size:14px;}
-  .money-summary span:last-child strong{font-size:18px;}
-  .ratio-list{gap:13px;padding-top:1px;}
-  .ratio-item{gap:5px;}
-  .ratio-label{font-size:10px;}
-  .ratio-label small{font-size:9px;}
-  .ratio-track{height:12px;}
+/* modal: larger and darker field labels / helper copy / values */
+.modal-panel{width:min(560px,calc(100% - 40px));padding:26px 28px}
+.modal-head{margin-bottom:18px}
+.modal-head h2{font-size:31px;line-height:1.05}
+.modal-head .eyebrow{font-size:13px}
+.modal-panel label{gap:7px;margin-bottom:14px;font-size:13px;line-height:1.35;color:#40372f}
+.modal-panel label small{font-size:12px;line-height:1.45;color:#75695f}
+.modal-panel input,.modal-panel select,.modal-panel textarea{padding:12px 13px;font-size:14px;line-height:1.45;color:#302922;border-color:#d9c7b0}
+.modal-panel input::placeholder,.modal-panel textarea::placeholder{color:#9b8f83;opacity:1}
+.form-buttons button{height:40px;font-size:13px}
+.icon-button{font-size:23px}
 
-  .form-card label{gap:4px;margin-bottom:7px;font-size:9px;}
-  .form-card input,.form-card select,.form-card textarea{padding:7px 9px;font-size:10px;border-radius:9px;}
-  .form-card textarea{height:48px;resize:none;}
-  .two-col{gap:8px;}
-  .tax-row{margin-bottom:7px!important;}
-  .net-preview{margin:-1px 0 7px;padding:8px 11px;font-size:10px;}
-  .net-preview strong{font-size:14px;}
-  .form-buttons button{height:32px;min-width:82px;font-size:10px;}
+/* side cards: preserve handwriting but increase small supporting copy */
+.goal-status{font-size:12px;color:#64594f;line-height:1.65}
+.summary-grid span{font-size:11px;color:#71665c}
+.side-note{font-size:11px;color:#71665c}
+.ratio-label small{font-size:11px;color:#71665c}
+.memo-note-card p{font-size:12px;color:#665b51}
 
-  .table-head,.record-row{grid-template-columns:78px 78px 78px 1fr;}
-  .table-head{padding:0 10px 6px;font-size:8.5px;}
-  .record-list{max-height:220px;overflow:auto;}
-  .record-row{padding:8px 10px;}
-  .record-row span{font-size:9.5px;}
-  .company-badge{padding:3px 7px;}
-  .empty-list{padding:42px 0;font-size:10px;}
-  .list-tip{margin:7px 0 0;font-size:8.5px;}
+.dark-mode{--ink:#f2eee6;--muted:#c5bdb2;--line:#5b6055}
+.dark-mode .day-number,.dark-mode .record-row span,.dark-mode .modal-panel label{color:#f2eee6}
+.dark-mode .day.outside .day-number{color:#a9a196}
+.dark-mode .table-head,.dark-mode .list-heading p,.dark-mode .modal-panel label small,.dark-mode .side-note,.dark-mode .ratio-label small{color:#c6beb3}
+.dark-mode .memo-preview{color:#ede6dc!important}
+
+
+/* final calendar composition: restore pre-v9 card ratio and use the spare width as diary illustration space */
+@media (min-width:1101px){
+  .calendar-card{overflow:hidden}
+  .calendar-toolbar-narrow{width:74%;padding-right:10px}
+  .calendar-layout{display:grid;grid-template-columns:minmax(0,74%) minmax(0,26%);flex:1;min-height:0}
+  .calendar-core{display:flex;flex-direction:column;min-width:0;min-height:0;padding-right:12px}
+  .calendar-core .work-calendar{flex:1;grid-template-rows:repeat(6,minmax(0,1fr))}
+  .calendar-art{position:relative;min-width:0;min-height:0;margin-left:18px;overflow:hidden}
+  .calendar-art img{position:absolute;width:132px;height:auto;right:52px;bottom:20px;display:block;pointer-events:none;filter:drop-shadow(0 7px 9px rgba(91,68,48,.09))}
+  .calendar-art .art-star{position:absolute;right:68px;top:39%;font-size:21px;line-height:1;color:#efad37}
+  .calendar-art .art-heart{position:absolute;right:42px;top:51%;font:700 24px/1 "Gmarket Sans",sans-serif;color:#ef7181;transform:rotate(8deg)}
+  .calendar-art .art-swish{position:absolute;right:43px;bottom:10px;width:142px;height:28px;border-bottom:2px dashed rgba(229,177,94,.38);border-radius:50%;transform:rotate(-4deg)}
+}
+@media (max-width:1100px){
+  .calendar-toolbar-narrow{width:100%}
+  .calendar-layout{display:block}
+  .calendar-art{display:none}
 }
 
-/* ===== v3 readability pass: keep one-screen layout, enlarge text only ===== */
-@media (min-width:1051px){
-  .work-title-wrap h1{font-size:25px;}
-  .work-title-wrap p{font-size:12.5px;}
-  .work-actions button,.work-actions a{font-size:12.5px;}
+/* v12 masking-tape detail pass
+   - one placement rule: tape lives inside the card
+   - each card gets its own pastel color
+   - irregular torn edges + translucent paper feel
+   - goal/today tape is aligned to the actual title block
+*/
+.tape-label{
+  --tape-color:#e5e7b4;
+  position:relative;
+  z-index:2;
+  display:inline-block;
+  width:max-content;
+  max-width:260px;
+  margin:-5px 0 13px;
+  padding:6px 16px 5px;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.28) 48%,rgba(255,255,255,.08)),
+    var(--tape-color);
+  color:#3f4938;
+  box-shadow:0 2px 4px rgba(89,73,50,.05);
+  clip-path:polygon(
+    0 13%, 4% 5%, 8% 11%, 13% 3%, 19% 9%, 25% 2%, 31% 8%, 38% 3%,
+    45% 9%, 52% 2%, 59% 8%, 66% 3%, 73% 10%, 80% 2%, 87% 8%, 94% 3%, 100% 11%,
+    98% 91%, 93% 96%, 87% 91%, 80% 98%, 73% 92%, 66% 97%, 58% 91%, 51% 98%,
+    44% 92%, 36% 97%, 29% 91%, 21% 98%, 14% 92%, 7% 97%, 1% 90%
+  );
+}
+.tape-label.small{
+  font-size:17px;
+  padding:5px 15px 4px;
+  margin-bottom:10px;
+}
+.tape-calendar{--tape-color:#dfe5ad;transform:rotate(-1.2deg)}
+.tape-list{--tape-color:#f1dda5;transform:rotate(.8deg)}
+.tape-summary{--tape-color:#ded3ef;transform:rotate(-1deg)}
+.tape-ratio{--tape-color:#cfe2e8;transform:rotate(.7deg)}
 
-  .card-head h2{font-size:18px;}
-  .card-head>span{font-size:11.5px;}
-  .month-nav strong{font-size:14px;min-width:96px;}
-  .weekdays span{font-size:11px;}
-  .day-number{font-size:11.5px;}
-  .legend{font-size:10.5px;}
+.goal-card,.memo-note-card{position:relative}
+.goal-card{padding-top:24px}
+.memo-note-card{padding-top:18px}
 
-  .count-box span{font-size:13.5px;}
-  .count-box strong{font-size:22px;}
-  .money-summary span{font-size:12px;}
-  .money-summary strong{font-size:16px;}
-  .money-summary span:last-child strong{font-size:20px;}
-
-  .ratio-label{font-size:12.5px;}
-  .ratio-label small{font-size:11px;}
-
-  .form-card label{font-size:11.5px;margin-bottom:6px;}
-  .form-card input,.form-card select,.form-card textarea{font-size:12.5px;padding:7px 9px;}
-  .tax-row{font-size:11.5px!important;}
-  .net-preview{font-size:12px;}
-  .net-preview strong{font-size:17px;}
-  .form-buttons button{font-size:12px;}
-
-  .table-head{font-size:10.5px;}
-  .record-row span{font-size:11.5px;}
-  .empty-list{font-size:12px;}
-  .list-tip{font-size:10.5px;}
+/* Standalone tape strips: no longer float above or away from their titles. */
+.goal-card>.tape,
+.memo-note-card>.tape{
+  position:absolute;
+  z-index:1;
+  display:block;
+  opacity:.78;
+  height:22px;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.30) 50%,rgba(255,255,255,.07)),
+    var(--tape-color);
+  box-shadow:0 2px 4px rgba(89,73,50,.05);
+  clip-path:polygon(
+    0 15%, 7% 4%, 15% 12%, 24% 2%, 34% 10%, 44% 3%, 54% 12%, 64% 2%,
+    74% 10%, 84% 3%, 93% 12%, 100% 5%,
+    98% 89%, 90% 98%, 81% 90%, 72% 97%, 62% 91%, 52% 99%, 42% 91%,
+    32% 97%, 22% 90%, 12% 98%, 2% 89%
+  );
+  pointer-events:none;
 }
 
-/* ===== v4 final fit: preserve readable type, compact ONLY add-work form ===== */
-@media (min-width:1051px){
-  .bottom-grid .form-card{padding-top:12px;padding-bottom:10px;}
-  .bottom-grid .form-card .card-head{margin-bottom:6px;}
-  .bottom-grid .form-card label{gap:3px;margin-bottom:4px;}
-  .bottom-grid .form-card input,
-  .bottom-grid .form-card select{padding-top:6px;padding-bottom:6px;}
-  .bottom-grid .form-card textarea{height:38px;min-height:38px;padding-top:6px;padding-bottom:6px;}
-  .bottom-grid .form-card .two-col{gap:7px;}
-  .bottom-grid .form-card .tax-row{margin-bottom:4px!important;}
-  .bottom-grid .form-card .net-preview{margin:0 0 4px;padding:6px 10px;}
-  .bottom-grid .form-card .form-buttons{gap:6px;}
-  .bottom-grid .form-card .form-buttons button{height:29px;}
+/* Goal tape sits behind the actual title only; the eyebrow remains plain helper text. */
+.goal-card>.tape-goal{
+  --tape-color:#ead8b6;
+  top:47px;
+  left:20px;
+  width:142px;
+  transform:rotate(-2deg);
+}
+.goal-title-row,
+.goal-amount,
+.goal-status{
+  position:relative;
+  z-index:2;
+}
+.goal-title-row{
+  padding-top:0;
+}
+.goal-title-row .eyebrow{
+  position:relative;
+  z-index:2;
+  padding:2px 5px 1px;
+}
+.goal-title-row h2{
+  position:relative;
+  z-index:2;
+  margin:5px 0 0;
 }
 
-/* ===== v5 final viewport balance: reclaim unused top-card height only ===== */
-@media (min-width:1051px){
-  .work-shell{
-    /* Shift ~28px from the roomy summary row to the form/list row. */
-    grid-template-rows:minmax(0,.91fr) minmax(0,.95fr);
-  }
+/* Today tape is centered on the heading instead of drifting above/right. */
+.memo-note-card>.tape-today{
+  --tape-color:#efc1c5;
+  top:17px;
+  left:18px;
+  width:112px;
+  transform:rotate(1.5deg);
+}
+.memo-note-card h2,
+.memo-note-card p{
+  position:relative;
+  z-index:2;
+}
+.memo-note-card h2{
+  display:inline-block;
+  margin:0 0 8px;
+  padding:3px 5px 0;
 }
 
-/* ===== v6 actual-pay input ===== */
-@media (min-width:1051px){
-  .bottom-grid .form-card label[for]{margin-bottom:4px;}
+/* Keep the six tape colors readable in dark mode without changing layout. */
+.dark-mode .tape-label,
+.dark-mode .goal-card>.tape,
+.dark-mode .memo-note-card>.tape{
+  filter:saturate(.72) brightness(.82);
+}
+
+
+
+/* =========================================================
+   v14 DARK MODE READABILITY PASS
+   Scope: dark mode only. Layout and light mode are untouched.
+   ========================================================= */
+
+.dark-mode{
+  --dm-page:#242a23;
+  --dm-card:#2d342b;
+  --dm-card-soft:#343c31;
+  --dm-line:#50594a;
+  --dm-text:#f4f0e8;
+  --dm-text-soft:#d8d2c6;
+  --dm-text-muted:#b8b1a4;
+  --dm-green:#b7d19a;
+  --dm-orange:#ffb163;
+  --dm-purple:#c9afea;
+  --dm-blue:#a9cfe1;
+  --dm-pink:#efb7bf;
+  --dm-yellow:#ecd889;
+}
+
+.dark-mode body,
+body.dark-mode{
+  background:var(--dm-page);
+  color:var(--dm-text);
+}
+
+.dark-mode .work-page,
+.dark-mode .work-shell,
+.dark-mode .work-main,
+.dark-mode .work-grid{
+  color:var(--dm-text);
+}
+
+/* Cards: keep the diary-paper separation visible */
+.dark-mode .diary-card,
+.dark-mode .calendar-card,
+.dark-mode .schedule-card,
+.dark-mode .goal-card,
+.dark-mode .summary-card,
+.dark-mode .ratio-card,
+.dark-mode .memo-note-card,
+.dark-mode .work-card{
+  background:var(--dm-card);
+  border-color:var(--dm-line);
+  color:var(--dm-text);
+  box-shadow:0 8px 24px rgba(0,0,0,.16);
+}
+
+.dark-mode .goal-status,
+.dark-mode .calendar-inner,
+.dark-mode .calendar-wrap,
+.dark-mode .schedule-table-wrap,
+.dark-mode .schedule-list,
+.dark-mode .summary-inner,
+.dark-mode .ratio-inner{
+  background:var(--dm-card-soft);
+  border-color:var(--dm-line);
+}
+
+/* Main text */
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode .page-title,
+.dark-mode .month-title,
+.dark-mode .schedule-table th,
+.dark-mode .schedule-table td,
+.dark-mode .schedule-row,
+.dark-mode .goal-amount,
+.dark-mode .summary-value,
+.dark-mode .ratio-value,
+.dark-mode .memo-note-card p,
+.dark-mode .memo-note-card h2{
+  color:var(--dm-text) !important;
+}
+
+/* Secondary text: brighter than before */
+.dark-mode .page-subtitle,
+.dark-mode .eyebrow,
+.dark-mode .helper,
+.dark-mode .hint,
+.dark-mode .muted,
+.dark-mode .calendar-legend,
+.dark-mode .calendar-legend span,
+.dark-mode .schedule-caption,
+.dark-mode .schedule-table .memo-cell,
+.dark-mode .goal-status,
+.dark-mode .goal-status p,
+.dark-mode .ratio-card .subtext,
+.dark-mode .summary-card .label,
+.dark-mode .ratio-label,
+.dark-mode .schedule-table small{
+  color:var(--dm-text-soft) !important;
+}
+
+/* Only truly inactive content stays muted */
+.dark-mode .calendar-day.outside,
+.dark-mode .calendar-day.other-month,
+.dark-mode .calendar-cell.outside,
+.dark-mode .calendar-cell.other-month,
+.dark-mode .calendar-grid .muted{
+  color:#8f958a !important;
+  opacity:.78;
+}
+
+/* Calendar contrast */
+.dark-mode .calendar-grid,
+.dark-mode .calendar-grid > *,
+.dark-mode .calendar-cell,
+.dark-mode .calendar-day{
+  border-color:var(--dm-line) !important;
+}
+.dark-mode .calendar-weekday{
+  color:var(--dm-text-soft) !important;
+}
+.dark-mode .calendar-weekday.sun,
+.dark-mode .sun{
+  color:#ff948d !important;
+}
+.dark-mode .calendar-weekday.sat,
+.dark-mode .sat{
+  color:#8fc4ef !important;
+}
+.dark-mode .calendar-cell:not(.outside):not(.other-month),
+.dark-mode .calendar-day:not(.outside):not(.other-month){
+  color:var(--dm-text) !important;
+}
+.dark-mode .calendar-cell.today,
+.dark-mode .calendar-day.today,
+.dark-mode .is-today{
+  background:#819d72 !important;
+  color:#fff !important;
+}
+
+/* Schedule list */
+.dark-mode .schedule-table{
+  color:var(--dm-text);
+}
+.dark-mode .schedule-table thead th{
+  color:#efe9df !important;
+  border-bottom-color:#69725f !important;
+}
+.dark-mode .schedule-table tbody td{
+  color:#eee9df !important;
+  border-bottom-color:#475043 !important;
+}
+.dark-mode .schedule-table .memo-cell{
+  color:#d7d1c6 !important;
+}
+.dark-mode .company-chip{
+  filter:none !important;
+  color:#1f251e !important;
+}
+
+/* Right-side information cards */
+.dark-mode .goal-card .goal-amount{
+  color:#fff7e8 !important;
+}
+.dark-mode .goal-card .eyebrow{
+  color:#c9e3ad !important;
+}
+.dark-mode .goal-status{
+  color:#ddd7cc !important;
+}
+.dark-mode .goal-status strong{
+  color:#c9e3ad !important;
+}
+.dark-mode .summary-value{
+  color:#b9d99f !important;
+}
+.dark-mode .ratio-card .ratio-value,
+.dark-mode .ratio-card .amount{
+  color:#eee8de !important;
+}
+.dark-mode .ratio-track{
+  background:#485046 !important;
+}
+.dark-mode .memo-note-card p{
+  color:#e0d9ce !important;
+}
+
+/* Buttons / form controls */
+.dark-mode button,
+.dark-mode .btn,
+.dark-mode .ghost-btn,
+.dark-mode .back-btn,
+.dark-mode .theme-btn,
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea{
+  border-color:#65705e !important;
+}
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea{
+  background:#31382f !important;
+  color:#f4f0e8 !important;
+}
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder{
+  color:#aaa396 !important;
+}
+
+/* Preserve pastel masking-tape colors in dark mode.
+   Remove the old global darkening effect and give each tape its own color. */
+.dark-mode .tape-label,
+.dark-mode .goal-card>.tape,
+.dark-mode .memo-note-card>.tape{
+  filter:none !important;
+  opacity:.92 !important;
+  box-shadow:0 2px 5px rgba(0,0,0,.16) !important;
+}
+
+.dark-mode .tape-calendar{ --tape-color:#dbe7a5 !important; color:#34402f !important; }
+.dark-mode .tape-list{ --tape-color:#f1d88e !important; color:#433923 !important; }
+.dark-mode .tape-summary{ --tape-color:#d6c5eb !important; color:#403650 !important; }
+.dark-mode .tape-ratio{ --tape-color:#bcdfea !important; color:#30434a !important; }
+.dark-mode .goal-card>.tape-goal{ --tape-color:#ead4a8 !important; }
+.dark-mode .memo-note-card>.tape-today{ --tape-color:#efb5be !important; }
+
+/* If title text sits over standalone tape, keep it readable */
+.dark-mode .goal-title-row .eyebrow,
+.dark-mode .goal-title-row h2,
+.dark-mode .memo-note-card h2{
+  text-shadow:0 1px 0 rgba(255,255,255,.08);
+}
+
+/* Keep decorative work markers visible */
+.dark-mode .work-mark.coupang,
+.dark-mode .legend-dot.coupang{ background:#ff9f4b !important; }
+.dark-mode .work-mark.kurly,
+.dark-mode .legend-dot.kurly{ background:#aa83d3 !important; }
+.dark-mode .work-mark.other,
+.dark-mode .legend-dot.other{ background:#91adbd !important; }
+
+
+/* =========================================================
+   v15 FINAL DARK MODE PASS
+   - stronger text contrast everywhere
+   - company badges readable
+   - fixed tape color map
+   - layout unchanged
+   ========================================================= */
+
+.dark-mode{
+  --v15-bg:#20261f;
+  --v15-card:#2a3128;
+  --v15-card-2:#30382e;
+  --v15-line:#566050;
+  --v15-text:#f7f3ea;
+  --v15-soft:#ddd7cb;
+
+  --v15-tape-calendar:#b9d487;
+  --v15-tape-list:#a9d8ef;
+  --v15-tape-goal:#f1d97f;
+  --v15-tape-summary:#c7a8e5;
+  --v15-tape-ratio:#f3a35d;
+  --v15-tape-today:#ef9eaa;
+}
+
+.dark-mode body,
+body.dark-mode{
+  background:var(--v15-bg) !important;
+  color:var(--v15-text) !important;
+}
+
+.dark-mode .diary-card,
+.dark-mode .calendar-card,
+.dark-mode .schedule-card,
+.dark-mode .goal-card,
+.dark-mode .summary-card,
+.dark-mode .ratio-card,
+.dark-mode .memo-note-card,
+.dark-mode .work-card{
+  background:var(--v15-card) !important;
+  border-color:var(--v15-line) !important;
+  color:var(--v15-text) !important;
+}
+
+.dark-mode .goal-status,
+.dark-mode .calendar-inner,
+.dark-mode .calendar-wrap,
+.dark-mode .schedule-table-wrap,
+.dark-mode .schedule-list,
+.dark-mode .summary-inner,
+.dark-mode .ratio-inner{
+  background:var(--v15-card-2) !important;
+  border-color:var(--v15-line) !important;
+}
+
+/* Text contrast */
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode .page-title,
+.dark-mode .month-title,
+.dark-mode .calendar-weekday,
+.dark-mode .schedule-table th,
+.dark-mode .schedule-table td,
+.dark-mode .schedule-row,
+.dark-mode .goal-amount,
+.dark-mode .summary-value,
+.dark-mode .ratio-value{
+  color:var(--v15-text) !important;
+}
+
+.dark-mode .page-subtitle,
+.dark-mode .helper,
+.dark-mode .hint,
+.dark-mode .muted,
+.dark-mode .calendar-legend,
+.dark-mode .calendar-legend span,
+.dark-mode .schedule-caption,
+.dark-mode .schedule-table .memo-cell,
+.dark-mode .goal-status,
+.dark-mode .goal-status p,
+.dark-mode .ratio-card .subtext,
+.dark-mode .summary-card .label,
+.dark-mode .ratio-label,
+.dark-mode .schedule-table small{
+  color:var(--v15-soft) !important;
+}
+
+/* Calendar */
+.dark-mode .calendar-grid,
+.dark-mode .calendar-grid > *,
+.dark-mode .calendar-cell,
+.dark-mode .calendar-day{
+  border-color:#606a59 !important;
+}
+
+.dark-mode .calendar-cell:not(.outside):not(.other-month),
+.dark-mode .calendar-day:not(.outside):not(.other-month){
+  color:#fffaf1 !important;
+}
+
+.dark-mode .calendar-day.outside,
+.dark-mode .calendar-day.other-month,
+.dark-mode .calendar-cell.outside,
+.dark-mode .calendar-cell.other-month{
+  color:#93998f !important;
+  opacity:.82 !important;
+}
+
+.dark-mode .calendar-weekday.sun,
+.dark-mode .sun{ color:#ff8f88 !important; }
+
+.dark-mode .calendar-weekday.sat,
+.dark-mode .sat{ color:#83c3ef !important; }
+
+/* Schedule list */
+.dark-mode .schedule-table thead th{
+  color:#f3eee5 !important;
+  border-bottom-color:#6b7564 !important;
+}
+
+.dark-mode .schedule-table tbody td{
+  color:#f4efe6 !important;
+  border-bottom-color:#495246 !important;
+}
+
+.dark-mode .schedule-table .memo-cell{
+  color:#ddd6ca !important;
+}
+
+/* Company badges */
+.dark-mode .company-chip{
+  filter:none !important;
+  opacity:1 !important;
+  font-weight:700 !important;
+  text-shadow:none !important;
+}
+
+.dark-mode .company-chip.coupang,
+.dark-mode .company-chip[data-company="쿠팡"]{
+  background:#ffd1a7 !important;
+  color:#8b3b00 !important;
+}
+
+.dark-mode .company-chip.kurly,
+.dark-mode .company-chip[data-company="컬리"]{
+  background:#d7c2ef !important;
+  color:#533472 !important;
+}
+
+.dark-mode .company-chip.other,
+.dark-mode .company-chip[data-company="기타"]{
+  background:#b9ddf2 !important;
+  color:#24485b !important;
+}
+
+/* Right cards */
+.dark-mode .goal-card .goal-amount{ color:#fff7e8 !important; }
+.dark-mode .goal-status{ color:#e0d9cd !important; }
+.dark-mode .goal-status strong{ color:#bfe49d !important; }
+
+.dark-mode .summary-card .label,
+.dark-mode .summary-card .summary-label{
+  color:#ddd7cb !important;
+}
+
+.dark-mode .summary-card .summary-value,
+.dark-mode .summary-value{
+  color:#b8dd95 !important;
+}
+
+.dark-mode .ratio-card .subtext,
+.dark-mode .ratio-card .ratio-label{
+  color:#ded7ca !important;
+}
+
+.dark-mode .ratio-card .amount,
+.dark-mode .ratio-card .ratio-value{
+  color:#f2ece2 !important;
+}
+
+.dark-mode .memo-note-card p{
+  color:#e4ddd2 !important;
+}
+
+/* Keep all tapes bright in dark mode */
+.dark-mode .tape-label,
+.dark-mode .goal-card>.tape,
+.dark-mode .memo-note-card>.tape{
+  filter:none !important;
+  opacity:.97 !important;
+  box-shadow:0 2px 6px rgba(0,0,0,.20) !important;
+}
+
+/* Fixed tape palette */
+.dark-mode .tape-calendar{
+  --tape-color:var(--v15-tape-calendar) !important;
+  background:var(--v15-tape-calendar) !important;
+  color:#31402a !important;
+}
+
+.dark-mode .tape-list{
+  --tape-color:var(--v15-tape-list) !important;
+  background:var(--v15-tape-list) !important;
+  color:#274456 !important;
+}
+
+.dark-mode .goal-card>.tape-goal{
+  --tape-color:var(--v15-tape-goal) !important;
+  background:var(--v15-tape-goal) !important;
+}
+
+.dark-mode .tape-summary{
+  --tape-color:var(--v15-tape-summary) !important;
+  background:var(--v15-tape-summary) !important;
+  color:#433154 !important;
+}
+
+.dark-mode .tape-ratio{
+  --tape-color:var(--v15-tape-ratio) !important;
+  background:var(--v15-tape-ratio) !important;
+  color:#64340e !important;
+}
+
+.dark-mode .memo-note-card>.tape-today{
+  --tape-color:var(--v15-tape-today) !important;
+  background:var(--v15-tape-today) !important;
+}
+
+/* Goal/today title text should NOT be the only white tape text */
+.dark-mode .goal-title-row h2{
+  color:#3d341c !important;
+  text-shadow:none !important;
+}
+
+.dark-mode .goal-title-row .eyebrow{
+  color:#5a4c24 !important;
+  text-shadow:none !important;
+}
+
+.dark-mode .memo-note-card h2{
+  color:#5b2f36 !important;
+  text-shadow:none !important;
+}
+
+/* Other tape title text uses matching dark ink */
+.dark-mode .tape-calendar,
+.dark-mode .tape-list,
+.dark-mode .tape-summary,
+.dark-mode .tape-ratio{
+  text-shadow:none !important;
+}
+
+/* Ratio bars */
+.dark-mode .ratio-track{
+  background:#4a5247 !important;
+}
+
+/* Form controls */
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea{
+  background:#323a30 !important;
+  color:#f7f3ea !important;
+  border-color:#66715f !important;
+}
+
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder{
+  color:#aaa396 !important;
+}
+
+/* =========================================================
+   v16 DARK MODE TEXT CONTRAST — 2026-08-15
+   Layout/light mode/tape palette unchanged. Only dark-mode text readability.
+   ========================================================= */
+body.dark-mode .list-heading p,
+body.dark-mode .table-head,
+body.dark-mode .record-row,
+body.dark-mode .record-row > span:not(.company-badge),
+body.dark-mode .record-row .memo-preview,
+body.dark-mode .record-row .row-manage,
+body.dark-mode .legend,
+body.dark-mode .legend span,
+body.dark-mode .side-note,
+body.dark-mode .ratio-label,
+body.dark-mode .ratio-label > span,
+body.dark-mode .ratio-label small,
+body.dark-mode .summary-grid span,
+body.dark-mode .goal-status,
+body.dark-mode .goal-status p,
+body.dark-mode .memo-note-card p {
+  color:#eee8dc !important;
+  opacity:1 !important;
+}
+
+body.dark-mode .table-head,
+body.dark-mode .summary-grid span,
+body.dark-mode .side-note,
+body.dark-mode .ratio-label small,
+body.dark-mode .legend,
+body.dark-mode .legend span {
+  color:#d9d2c6 !important;
+}
+
+body.dark-mode .record-row > span:not(.company-badge),
+body.dark-mode .record-row .memo-preview,
+body.dark-mode .ratio-label > span,
+body.dark-mode .memo-note-card p {
+  color:#f6f1e8 !important;
+}
+
+body.dark-mode .summary-grid strong {
+  color:#bfe39e !important;
+  opacity:1 !important;
+}
+
+body.dark-mode .goal-title-row .eyebrow {
+  color:#b9d69a !important;
+}
+
+/* Actual markup uses company-badge, not company-chip. */
+body.dark-mode .company-badge {
+  opacity:1 !important;
+  filter:none !important;
+  font-weight:700 !important;
+  text-shadow:none !important;
+}
+body.dark-mode .company-badge.coupang { background:#ffd1a7 !important; color:#713000 !important; }
+body.dark-mode .company-badge.kurly   { background:#d8c4ef !important; color:#493064 !important; }
+body.dark-mode .company-badge.other   { background:#c6e4f3 !important; color:#23495c !important; }
+
+/* Keep pastel tape titles dark for contrast against the bright tape itself. */
+body.dark-mode .tape-calendar { color:#31402a !important; }
+body.dark-mode .tape-list     { color:#274456 !important; }
+body.dark-mode .tape-summary  { color:#433154 !important; }
+body.dark-mode .tape-ratio    { color:#64340e !important; }
+body.dark-mode .goal-title-row h2 { color:#3d341c !important; }
+body.dark-mode .memo-note-card h2 { color:#5b2f36 !important; }
+
+
+/* v16.1 - restore header accent only */
+body.dark-mode .work-title-wrap > .eyebrow,
+.dark-mode .work-title-wrap > .eyebrow {
+  color: #86a878 !important;
+}
+
+
+
+/* =========================================================
+   v17 Calendar readability + light-mode background
+   ========================================================= */
+
+/* Work dates: use compact colored check marks beside date numbers.
+   This keeps every date readable and still preserves company colors. */
+.day{
+  overflow:hidden;
+}
+.day-number{
+  position:relative;
+  z-index:2;
+  display:inline-block;
+}
+.day-markers{
+  display:none !important;
+}
+.day-checks{
+  position:absolute;
+  top:5px;
+  right:7px;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  gap:2px;
+  pointer-events:none;
+}
+.day-check{
+  font-family:"Noto Sans KR", sans-serif;
+  font-size:13px;
+  line-height:1;
+  font-style:normal;
+  font-weight:900;
+  opacity:.88;
+  text-shadow:0 1px 0 rgba(255,255,255,.65);
+}
+.day-check.coupang{ color:#ef812b; }
+.day-check.kurly{ color:#8c65b9; }
+.day-check.other{ color:#6f94a8; }
+
+/* Today's circle stays dominant; its check moves a little farther right. */
+.day.today .day-checks{
+  top:7px;
+  right:6px;
+}
+
+/* Dark mode: keep checks bright without glare. */
+.dark-mode .day-check{
+  opacity:.95;
+  text-shadow:0 1px 1px rgba(0,0,0,.28);
+}
+.dark-mode .day-check.coupang{ color:#ffad67; }
+.dark-mode .day-check.kurly{ color:#c4a2e7; }
+.dark-mode .day-check.other{ color:#a7c9da; }
+
+/* Light mode: richer diary-paper background.
+   Cards remain light so readability is unchanged. */
+body:not(.dark-mode){
+  background-color:#f1eadc !important;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(139,118,83,.055) 1px, transparent 1.2px),
+    linear-gradient(180deg, rgba(255,255,255,.22), rgba(233,223,204,.10));
+  background-size:22px 22px, 100% 100%;
+}
+
+body:not(.dark-mode) .work-page{
+  background:transparent !important;
+}
+
+/* Slightly stronger separation between paper and cards in light mode. */
+body:not(.dark-mode) .diary-card,
+body:not(.dark-mode) .calendar-card,
+body:not(.dark-mode) .schedule-card,
+body:not(.dark-mode) .goal-card,
+body:not(.dark-mode) .summary-card,
+body:not(.dark-mode) .ratio-card,
+body:not(.dark-mode) .memo-note-card,
+body:not(.dark-mode) .work-card{
+  box-shadow:
+    0 10px 26px rgba(112,88,54,.075),
+    0 1px 0 rgba(255,255,255,.82) inset !important;
 }

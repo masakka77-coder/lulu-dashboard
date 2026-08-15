@@ -10,8 +10,9 @@
   <header class="work-header">
     <a class="work-brand" href="index.html"><img src="assets/lulu-logo.png" alt="루루 대시보드"></a>
     <div class="work-title-wrap">
+      <span class="eyebrow">루루의 근무 다이어리</span>
       <h1>근무·수익 관리</h1>
-      <p>출근 일정과 이번 달 실입금액을 한눈에 확인해요.</p>
+      <p>일한 날과 통장에 들어온 금액을 차곡차곡 기록해요.</p>
     </div>
     <div class="work-actions">
       <button id="theme-button" type="button">☾ 다크모드</button>
@@ -20,62 +21,102 @@
   </header>
 
   <main class="work-shell">
-    <section class="top-grid">
-      <article class="work-card calendar-card">
-        <div class="card-head">
-          <h2>이번 달 근무</h2>
+    <section class="diary-main">
+      <article class="paper-card calendar-card">
+        <div class="section-ribbon calendar-ribbon tape-label tape-calendar">이번 달 근무 캘린더</div>
+        <div class="calendar-toolbar calendar-toolbar-narrow">
           <div class="month-nav">
-            <button id="prev-month" type="button">‹</button>
+            <button id="prev-month" type="button" aria-label="이전 달">‹</button>
             <strong id="month-title"></strong>
-            <button id="next-month" type="button">›</button>
+            <button id="next-month" type="button" aria-label="다음 달">›</button>
+          </div>
+          <button id="today-button" class="soft-button" type="button">오늘</button>
+        </div>
+        <div class="calendar-layout">
+          <div class="calendar-core">
+            <div class="weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+            <div id="work-calendar" class="work-calendar"></div>
+            <div class="legend"><span><i class="coupang"></i>쿠팡</span><span><i class="kurly"></i>컬리</span><span><i class="other"></i>기타</span></div>
+          </div>
+          <div class="calendar-art" aria-hidden="true">
+            <span class="art-star">✦</span>
+            <span class="art-heart">♥</span>
+            <img src="assets/lulu_cat_png_set/cat_sleep.png" alt="">
+            <span class="art-swish"></span>
           </div>
         </div>
-        <div class="weekdays"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
-        <div id="work-calendar" class="work-calendar"></div>
-        <div class="legend"><span><i class="coupang"></i>쿠팡</span><span><i class="kurly"></i>컬리</span><span><i class="other"></i>기타</span></div>
       </article>
 
-      <article class="work-card summary-card">
-        <div class="card-head"><h2>이번 달 근무 요약</h2><span id="total-days" class="pill">0회</span></div>
-        <div class="company-counts">
-          <div class="count-box coupang-box"><span>쿠팡</span><strong id="coupang-days">0회</strong></div>
-          <div class="count-box kurly-box"><span>컬리</span><strong id="kurly-days">0회</strong></div>
+      <article class="paper-card list-card">
+        <div class="list-heading">
+          <div>
+            <div class="section-ribbon small tape-label tape-list">이번 달 일정 목록</div>
+            <p>메모까지 한 줄로 바로 확인해요.</p>
+          </div>
+          <div class="list-actions"><span id="list-count" class="pill">0건</span><button id="add-work" class="primary compact" type="button">＋ 근무 추가</button></div>
         </div>
-        <div class="money-summary">
-          <span>이번 달 총 실입금액 <strong id="net-total">0원</strong></span>
+        <div class="table-head"><span>날짜</span><span>회사</span><span>근무조</span><span>실입금액</span><span>메모</span><span>관리</span></div>
+        <div id="record-list" class="record-list"></div>
+      </article>
+    </section>
+
+    <aside class="diary-side">
+      <article class="paper-card goal-card">
+        <span class="tape tape-goal"></span>
+        <div class="goal-title-row">
+          <div>
+            <span class="eyebrow">9월부터 적용</span>
+            <h2>세전 소득 목표</h2>
+          </div>
+          <img src="assets/lulu_cat_png_set/cat_peek_wink.png" alt="" aria-hidden="true">
+        </div>
+        <strong class="goal-amount">900,000원</strong>
+        <div id="goal-status" class="goal-status"></div>
+      </article>
+
+      <article class="paper-card month-summary-card">
+        <div class="section-ribbon small tape-label tape-summary">이번 달 요약</div>
+        <div class="summary-grid">
+          <div><span>실입금액</span><strong id="net-total">0원</strong></div>
+          <div><span>근무한 날</span><strong id="worked-days">0일</strong></div>
+          <div><span>기록한 일정</span><strong id="total-days">0건</strong></div>
         </div>
       </article>
 
-      <article class="work-card ratio-card">
-        <div class="card-head"><h2>회사별 실입금액</h2><span>실입금액 기준</span></div>
+      <article class="paper-card ratio-card">
+        <div class="section-ribbon small tape-label tape-ratio">회사별 실입금액</div>
+        <p class="side-note">통장에 실제로 들어온 금액(세후) 기준이에요.</p>
         <div id="ratio-list" class="ratio-list"></div>
       </article>
-    </section>
 
-    <section class="bottom-grid">
-      <article class="work-card form-card">
-        <div class="card-head"><h2 id="form-title">근무 일정 추가</h2><button id="reset-form" class="text-button" type="button">초기화</button></div>
-        <form id="work-form">
-          <input id="record-id" type="hidden">
-          <label>근무일<input id="work-date" type="date" required></label>
-          <div class="two-col">
-            <label>회사<select id="company"><option value="coupang">쿠팡</option><option value="kurly">컬리</option><option value="other">기타</option></select></label>
-            <label>근무조<select id="shift"><option value="주간">주간</option><option value="야간">야간</option><option value="단기/특근">단기/특근</option></select></label>
-          </div>
-          <label>실입금액<input id="actual-pay" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 127555" required></label>
-          <label>메모<textarea id="work-memo" rows="2" maxlength="100" placeholder="센터, 인센 등 간단 메모"></textarea></label>
-          <div class="form-buttons"><button id="delete-record" class="danger" type="button" hidden>삭제</button><button class="primary" type="submit">저장</button></div>
-        </form>
+      <article class="paper-card memo-note-card">
+        <span class="tape tape-today"></span>
+        <h2>오늘의 한 줄</h2>
+        <p id="today-note">근무 메모는 일정 목록에서 바로 보여요 :)</p>
       </article>
-
-      <article class="work-card list-card">
-        <div class="card-head"><h2>이번 달 일정 목록</h2><span id="list-count" class="pill">0건</span></div>
-        <div class="table-head"><span>날짜</span><span>회사</span><span>근무조</span><span>실입금액</span></div>
-        <div id="record-list" class="record-list"></div>
-        <p class="list-tip">일정을 클릭하면 왼쪽에서 수정할 수 있어요.</p>
-      </article>
-    </section>
+    </aside>
   </main>
+
+  <div id="work-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="form-title">
+      <div class="modal-head">
+        <div><span class="eyebrow">근무 기록</span><h2 id="form-title">근무 일정 추가</h2></div>
+        <button class="icon-button" type="button" data-close-modal aria-label="닫기">×</button>
+      </div>
+      <form id="work-form">
+        <input id="record-id" type="hidden">
+        <label>근무일<input id="work-date" type="date" required></label>
+        <div class="two-col">
+          <label>회사<select id="company"><option value="coupang">쿠팡</option><option value="kurly">컬리</option><option value="other">기타</option></select></label>
+          <label>근무조<select id="shift"><option value="주간">주간</option><option value="야간">야간</option><option value="단기/특근">단기/특근</option></select></label>
+        </div>
+        <label>실입금액 <small>통장에 실제로 들어온 세후 금액</small><input id="actual-pay" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 127555" required></label>
+        <label>메모<textarea id="work-memo" rows="3" maxlength="120" placeholder="센터, 인센, OT 등 간단 메모"></textarea></label>
+        <div class="form-buttons"><button id="delete-record" class="danger" type="button" hidden>삭제</button><button id="reset-form" class="soft-button" type="button">초기화</button><button class="primary" type="submit">저장</button></div>
+      </form>
+    </section>
+  </div>
 
   <script src="js/work.js"></script>
 </body>

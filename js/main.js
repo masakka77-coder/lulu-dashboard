@@ -171,6 +171,32 @@ document.getElementById("quick-memo-form").addEventListener("submit", (event) =>
   saveMemo(text); input.value = "";
 });
 
+
+function renderWorkPreview() {
+  const records = readJson("luluWorkRecords");
+  const now = new Date();
+  const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-`;
+  const month = records.filter((record) => String(record.date || "").startsWith(ym)).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  const total = month.reduce((sum, record) => sum + (Number(record.actualPay ?? record.net ?? record.gross ?? 0) || 0), 0);
+  const days = new Set(month.map((record) => record.date).filter(Boolean)).size;
+  const latest = month.find((record) => String(record.memo || "").trim()) || month[0];
+  const payEl = document.getElementById("home-work-pay");
+  const daysEl = document.getElementById("home-work-days");
+  const countEl = document.getElementById("home-work-count");
+  const noteEl = document.getElementById("home-work-note");
+  if (!payEl || !daysEl || !countEl || !noteEl) return;
+  payEl.textContent = `${Math.round(total).toLocaleString()}원`;
+  daysEl.textContent = `${days}일`;
+  countEl.textContent = `${month.length}건`;
+  if (latest) {
+    const shortDate = String(latest.date || "").slice(5).replace("-", ".");
+    const memo = String(latest.memo || "").trim();
+    noteEl.textContent = `${shortDate}${memo ? ` · ${memo}` : " · 근무 기록"}`;
+  } else {
+    noteEl.textContent = "아직 기록된 근무 메모가 없어요.";
+  }
+}
+
 updateClock();
 setInterval(updateClock, 1000);
 applyTheme(localStorage.getItem("luluTheme") === "dark");
@@ -180,3 +206,4 @@ renderRewards();
 renderMiniCalendar();
 renderDday();
 renderMemoPreview();
+renderWorkPreview();

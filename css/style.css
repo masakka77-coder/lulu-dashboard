@@ -2296,3 +2296,21 @@ body.dark-mode .notice.calendar-notice {
     padding: 10px 20px 14px;
   }
 }
+
+
+/* Final: 메인 근무·수익 카드 '오늘의 한줄' 가독성 */
+.work-today-line,
+.work-today,
+.work-preview-note {
+  margin-top: 9px !important;
+}
+
+.work-today-line p,
+.work-today p,
+.work-preview-note p,
+.work-today-line .text,
+.work-today .text,
+.work-preview-note .text {
+  font-size: 11px !important;
+  line-height: 1.45 !important;
+}

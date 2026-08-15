@@ -195,3 +195,26 @@ body.dashboard-home::after{right:12px;top:250px;transform:rotate(84deg)}
 }
 
 .work-entry{text-decoration:none;color:inherit;cursor:pointer}
+
+
+/* ===== v7: home work/earnings card — unified dashboard preview ===== */
+.work-main-card{overflow:visible}
+.work-summary{height:82px;display:grid;grid-template-columns:repeat(3,1fr);margin:1px 0 10px;border:1px solid #eadfd2;border-radius:15px;background:#fffdf9;overflow:hidden}
+.work-summary>div{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center}
+.work-summary>div+div::before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:1px;background:#e6d9cc}
+.work-summary span{font:400 9px "Noto Sans KR",sans-serif;color:#776f67}
+.work-summary strong{font:600 17px "Noto Sans KR",sans-serif;color:#4f8a48;letter-spacing:-.03em}
+.work-note-preview{position:relative;height:58px;padding:31px 42px 7px 14px;display:block;border:1px solid #eadfd2;border-radius:14px;background:#fffdf9;color:var(--ink);text-decoration:none;overflow:hidden}
+.work-note-preview>span{position:absolute;left:12px;top:6px;padding:2px 9px 3px;background:#f5c9cf;clip-path:polygon(0 10%,7% 0,15% 9%,24% 1%,34% 10%,43% 0,53% 9%,63% 1%,73% 10%,83% 0,92% 8%,100% 2%,98% 90%,89% 100%,79% 91%,69% 100%,59% 91%,49% 100%,39% 91%,29% 100%,19% 91%,9% 100%,1% 91%);font:500 9px "Gmarket Sans",sans-serif;color:#493b3c}
+.work-note-preview>strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 12px/1.35 "Noto Sans KR",sans-serif;color:#4d4741}
+.work-note-preview>b{position:absolute;right:14px;top:50%;transform:translateY(-15%);font:500 21px/1 sans-serif;color:#776e65}
+.work-manage-button{margin-top:10px;margin-right:72px}
+.work-card-cat{position:absolute;z-index:2;right:16px;bottom:10px;width:68px;height:62px;object-fit:contain;pointer-events:none}
+.dark-mode .work-summary,.dark-mode .work-note-preview{background:#2c322a;border-color:#596050}
+.dark-mode .work-summary>div+div::before{background:#5d6456}
+.dark-mode .work-summary span{color:#d1c9be}
+.dark-mode .work-summary strong{color:#a9d493}
+.dark-mode .work-note-preview>strong{color:#f1ece4}
+.dark-mode .work-note-preview>b{color:#ddd5ca}
+.dark-mode .work-note-preview>span{color:#493b3c}
+@media(max-width:760px){.work-manage-button{margin-right:66px}}
